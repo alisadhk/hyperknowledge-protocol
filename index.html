@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>HyperKnowledge Protocol</title>
+<meta name="claude:search" content="An interactive network protocol explorer and encyclopedia branded for hyperknowledge.info. Watch 66 protocols, from DNS and TCP to HSRP, Q-in-Q and TACACS+, move packet by packet on an isometric network map or sequence diagram, browse a categorised library of 178 protocols and 369 sub-protocols, and look up ports, IP protocol numbers and EtherTypes. Dark teal-black design, English and Arabic.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="hk-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand">
+    <img src="hk-mark.png" alt="Hyper Knowledge">
+    <div><b>hyperknowledge.info <span>Protocol</span></b><small data-t="tag">See how the network talks, packet by packet</small></div>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <button id="pgL" data-page="lessons" data-t="pgL">Animated lessons</button>
+    <button id="pgB" data-page="library" data-t="pgB">Protocol library</button>
+    <button id="pgN" data-page="numbers" data-t="pgN">Ports &amp; numbers</button>
+  </nav>
+  <div class="osi" aria-label="OSI layer">
+    <span><span data-t="osi">OSI layer</span><b id="osiName">Application</b></span>
+    <ol id="osi"></ol>
+  </div>
+  <div class="tools">
+    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" autocomplete="off" placeholder="Search protocols" aria-label="Search protocols"><kbd>/</kbd></label>
+    <a class="btn only-m" href="#list" id="toList" data-t="protocols">Protocols</a>
+    <button class="btn" id="lang" aria-label="Switch language">عربي</button>
+  </div>
+</header>
+
+<main>
+  <section id="list" class="panel" aria-label="Protocols">
+    <div class="cats" id="cats" role="group"></div>
+    <ul id="plist"></ul>
+  </section>
+
+  <section id="stage" class="panel">
+    <div class="views" role="group" aria-label="View">
+      <button id="vNet" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg><span data-t="network">Network</span></button>
+      <button id="vSeq" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3v18M19 3v18M5 8h14l-3-3M19 15H5l3 3"/></svg><span data-t="sequence">Sequence</span></button>
+    </div>
+    <div class="cap" aria-live="polite"><small id="capS"></small><b id="capT"></b></div>
+    <svg id="net" role="img" aria-label="Network diagram"></svg>
+    <div id="seqWrap"><svg id="seq" class="sq"></svg></div>
+    <div class="ctrl">
+      <button class="btn" id="bBack" aria-label="Previous step"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button class="btn pri" id="bPlay"><svg id="icPlay" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span id="tPlay">Play</span></button>
+      <button class="btn" id="bStep"><span data-t="step">Step</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg></button>
+      <div class="bar" id="bar" role="slider" tabindex="0" aria-label="Timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div>
+      <button class="btn" id="speed" aria-label="Speed">1×</button>
+      <button class="btn" id="bReset" data-t="reset">Reset</button>
+    </div>
+  </section>
+
+  <aside id="info" class="panel" aria-live="polite"></aside>
+
+  <section id="table" class="panel">
+    <div class="th"><h2 data-t="flow">Packet flow</h2><div class="key" id="key"></div></div>
+    <div class="tw"><table><thead><tr><th>No.</th><th>Time</th><th>Source</th><th>Destination</th><th>Protocol</th><th>Info</th><th>Size</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+</main>
+
+<section id="libView" class="page" hidden>
+  <div class="phead">
+    <div><h1 data-t="libT">Protocol library</h1><p id="libSub"></p></div>
+    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="lq" type="search" autocomplete="off" aria-label="Search the library"></label>
+  </div>
+  <div class="libgrid">
+    <nav id="lcats" class="panel" aria-label="Categories"></nav>
+    <div id="lcards"></div>
+  </div>
+</section>
+
+<section id="numView" class="page" hidden>
+  <div class="phead">
+    <div><h1 data-t="numT">Ports &amp; numbers</h1><p data-t="numSub">Well-known TCP/UDP ports, IP protocol numbers and EtherTypes.</p></div>
+    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="nq" type="search" autocomplete="off" aria-label="Filter numbers"></label>
+  </div>
+  <div class="ntabs" role="group"><button data-n="ports" aria-pressed="true" data-t="nPorts">TCP / UDP ports</button><button data-n="proto" aria-pressed="false" data-t="nProto">IP protocol numbers</button><button data-n="eth" aria-pressed="false" data-t="nEth">EtherTypes</button></div>
+  <div class="panel tw2"><table id="ntable"></table></div>
+  <p class="src" data-t="numSrc">Sources: IANA Service Name and Port Number registry and Protocol Numbers registry (via the Debian netbase copy), IEEE EtherType registry. Only well-known entries are listed; the full registries are at iana.org.</p>
+</section>
+
+<footer>
+  <span><b>Hyper Knowledge</b> · <span data-t="foot">Official MikroTik Training Center · Baghdad</span></span>
+  <a href="https://hyperknowledge.info">hyperknowledge.info</a>
+  <span class="sp"></span>
+  <span data-t="keys">Keys: Space play · → step · ← back · R reset · V view · / search</span>
+  <span data-t="docip">Addresses use documentation ranges (RFC 5737)</span>
+</footer>
+</div>
+<script src="nodes.js"></script>
+<script src="data.js"></script>
+<script src="data2.js"></script>
+<script src="lib/lib1.js"></script>
+<script src="lib/lib2.js"></script>
+<script src="lib/lib3.js"></script>
+<script src="lib/lib4.js"></script>
+<script src="numbers.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
