@@ -12,7 +12,7 @@ const T = {
    play:'Play', pause:'Pause', search:'Search protocols', layer:'Layer', port:'Port', transport:'Transport', rfc:'Defined in', steps:'Steps', stepOf:(a,b)=>`Step ${a} of ${b}`,
    inStep:'Packets in this step', packet:'Packet', backStep:'Back to the step', overview:'Overview', enc:'Encapsulation, outermost first', from:'From', to:'To', size:'Size', time:'Time', info:'Info',
    hint:'Press Play to watch every step, or Step to go one stage at a time. Click any packet to open its layers.', none:'No protocols match that search.', ready:'Ready', noPk:'No packets in this step: read the note, then continue.', lang:'عربي', empty:'Press Play or Step to send the first packet.',
-   pgL:'Protocol lessons', pgO:'Operating systems', pgB:'Protocol library', pgN:'Ports & numbers', libT:'Protocol library', numT:'Ports & numbers', numSub:'Well-known TCP/UDP ports, IP protocol numbers and EtherTypes.',
+   pgL:'Animated lessons', pgB:'Protocol library', pgN:'Ports & numbers', libT:'Protocol library', numT:'Ports & numbers', numSub:'Well-known TCP/UDP ports, IP protocol numbers and EtherTypes.',
    nPorts:'TCP / UDP ports', nProto:'IP protocol numbers', nEth:'EtherTypes', numSrc:'Sources: IANA Service Name and Port Number registry and Protocol Numbers registry (via the Debian netbase copy), IEEE EtherType registry. Only well-known entries are listed; the full registries are at iana.org.',
    libSub:(a,b,c)=>`${a} protocols and ${b} variants and sub-protocols in ${c} categories, each explained in English and Arabic.`, allCats:'All categories', watch:'Watch it animated', vars:'Variants and sub-protocols', std:'Standard', ports:'Ports / numbers', readLib:'Read more in the library', libSearch:'Search 178 protocols, ports, RFCs', numSearch:'Filter by number or name', noLib:'Nothing matches that search.',
    hPort:'Port', hTr:'Transport', hSvc:'Service', hAlias:'Also known as', hDesc:'Description', hNum:'Number', hName:'Name', hVal:'Value'},
@@ -21,7 +21,7 @@ const T = {
    play:'تشغيل', pause:'إيقاف', search:'ابحث عن بروتوكول', layer:'الطبقة', port:'المنفذ', transport:'النقل', rfc:'المرجع', steps:'الخطوات', stepOf:(a,b)=>`الخطوة ${a} من ${b}`,
    inStep:'حزم هذه الخطوة', packet:'حزمة', backStep:'رجوع للخطوة', overview:'نظرة عامة', enc:'التغليف، من الخارج للداخل', from:'من', to:'إلى', size:'الحجم', time:'الوقت', info:'التفاصيل',
    hint:'اضغط تشغيل لمشاهدة كل الخطوات، أو خطوة للتقدم مرحلة واحدة. اضغط على أي حزمة لترى طبقاتها.', none:'لا يوجد بروتوكول بهذا الاسم.', ready:'جاهز', noPk:'لا توجد حزم في هذه الخطوة: اقرأ الشرح ثم تابع.', lang:'English', empty:'اضغط تشغيل أو خطوة لإرسال أول حزمة.',
-   pgL:'دروس البروتوكولات', pgO:'أنظمة التشغيل', pgB:'مكتبة البروتوكولات', pgN:'المنافذ والأرقام', libT:'مكتبة البروتوكولات', numT:'المنافذ والأرقام', numSub:'منافذ TCP و UDP المعروفة وأرقام بروتوكولات IP وأنواع الإيثرنت.',
+   pgL:'الدروس المتحركة', pgB:'مكتبة البروتوكولات', pgN:'المنافذ والأرقام', libT:'مكتبة البروتوكولات', numT:'المنافذ والأرقام', numSub:'منافذ TCP و UDP المعروفة وأرقام بروتوكولات IP وأنواع الإيثرنت.',
    nPorts:'منافذ TCP / UDP', nProto:'أرقام بروتوكولات IP', nEth:'أنواع EtherType', numSrc:'المصادر: سجل أسماء الخدمات والمنافذ وسجل أرقام البروتوكولات من IANA (عبر نسخة Debian netbase)، وسجل EtherType من IEEE. القائمة تضم المعروف فقط، والسجلات الكاملة في iana.org.',
    libSub:(a,b,c)=>`${a} بروتوكول و${b} نوعاً فرعياً في ${c} تصنيفاً، كلها مشروحة بالعربي والإنجليزي.`, allCats:'كل التصنيفات', watch:'شاهده متحركاً', vars:'الأنواع والبروتوكولات الفرعية', std:'المعيار', ports:'المنافذ / الأرقام', readLib:'اقرأ المزيد في المكتبة', libSearch:'ابحث في 178 بروتوكولاً والمنافذ و RFC', numSearch:'صفّ حسب الرقم أو الاسم', noLib:'لا توجد نتائج لهذا البحث.',
    hPort:'المنفذ', hTr:'النقل', hSvc:'الخدمة', hAlias:'أسماء أخرى', hDesc:'الوصف', hNum:'الرقم', hName:'الاسم', hVal:'القيمة'}
@@ -441,7 +441,6 @@ $('toList').onclick = e => { e.preventDefault(); $('list').scrollIntoView({behav
   bar.addEventListener('keydown', ev => { if (ev.key === 'ArrowRight') { ev.preventDefault(); ev.stopPropagation(); step(); } if (ev.key === 'ArrowLeft') { ev.preventDefault(); ev.stopPropagation(); back(); } });
 }
 document.addEventListener('keydown', e => {
-  if (S.page !== 'lessons') return;
   if (e.target.matches('input') || e.metaKey || e.altKey) { if (e.key === 'Escape') e.target.blur(); return; }
   if ((e.ctrlKey && e.key.toLowerCase() === 'k') || e.key === '/') { e.preventDefault(); $('q').focus(); return; }
   if (e.ctrlKey) return;
@@ -456,8 +455,7 @@ document.addEventListener('keydown', e => {
 addEventListener('hashchange', route2);
 function route2() {
   const h = location.hash.slice(1);
-  if (h === 'os' || h.startsWith('os/')) { const [, id, b] = h.split('/'); page('os', true, id, +(b || 0)); }
-  else if (h === 'library' || h.startsWith('lib-')) { page('library', true); if (h.startsWith('lib-')) openLib(h.slice(4), true); }
+  if (h === 'library' || h.startsWith('lib-')) { page('library', true); if (h.startsWith('lib-')) openLib(h.slice(4), true); }
   else if (h === 'numbers') page('numbers', true);
   else if (PR.some(p => p.id === h)) { page('lessons', true); if (h !== S.p.id) select(h, true); }
 }
@@ -529,18 +527,13 @@ $('nq').oninput = e => { NS.q = e.target.value; numRender(); };
 
 /* ── pages ── */
 S.page = 'lessons';
-let osPlayer = null;
-function page(pg, fromHash, osId, osBeat) {
+function page(pg, fromHash) {
   S.page = pg; document.body.dataset.page = pg;
-  $('libView').hidden = pg !== 'library'; $('numView').hidden = pg !== 'numbers'; $('osView').hidden = pg !== 'os';
-  if (pg === 'os') {
-    if (!osPlayer && window.HK_OS) osPlayer = new window.HK_OS.Player($('osView'));
-    if (osPlayer) { osPlayer.open(osId, osBeat); if (fromHash && !osId) osPlayer.url(); }
-  } else if (osPlayer) osPlayer.close();
+  $('libView').hidden = pg !== 'library'; $('numView').hidden = pg !== 'numbers';
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.page === pg));
   if (pg !== 'lessons') setPlay(false);
-  if (pg === 'library') libRender(); else if (pg === 'numbers') numRender(); else if (pg === 'lessons') { snap = true; focus(); }
-  if (!fromHash && pg !== 'os') { const h = pg === 'lessons' ? S.p.id : pg; try { history.replaceState(null, '', '#' + h); } catch (err) { location.hash = h; } }
+  if (pg === 'library') libRender(); else if (pg === 'numbers') numRender(); else { snap = true; focus(); }
+  if (!fromHash) { const h = pg === 'lessons' ? S.p.id : pg; try { history.replaceState(null, '', '#' + h); } catch (err) { location.hash = h; } }
 }
 document.querySelector('.tabs').onclick = e => { const b = e.target.closest('[data-page]'); if (b) { page(b.dataset.page); scrollTo(0, 0); } };
 

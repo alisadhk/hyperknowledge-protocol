@@ -3,13 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>HyperKnowledge Protocol</title>
-<meta name="claude:search" content="An interactive network protocol explorer and encyclopedia branded for hyperknowledge.info. Watch 66 protocols, from DNS and TCP to HSRP, Q-in-Q and TACACS+, move packet by packet on an isometric network map or sequence diagram, browse a categorised library of 178 protocols and 369 sub-protocols, and look up ports, IP protocol numbers and EtherTypes. A second tab holds 55 animated operating-system lessons in 10 chapters, in a warm light isometric style. Dark teal-black design, English and Arabic.">
+<meta name="claude:search" content="An interactive network protocol explorer and encyclopedia branded for hyperknowledge.info. Watch 66 protocols, from DNS and TCP to HSRP, Q-in-Q and TACACS+, move packet by packet on an isometric network map or sequence diagram, browse a categorised library of 178 protocols and 369 sub-protocols, and look up ports, IP protocol numbers and EtherTypes. Dark teal-black design, English and Arabic.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="hk-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
-<link rel="stylesheet" href="os/os.css?v=3">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div class="app">
@@ -19,8 +18,7 @@
     <div><b>hyperknowledge.info <span>Protocol</span></b><small data-t="tag">See how the network talks, packet by packet</small></div>
   </div>
   <nav class="tabs" aria-label="Sections">
-    <button id="pgL" data-page="lessons" data-t="pgL">Protocol lessons</button>
-    <button id="pgO" data-page="os" data-t="pgO">Operating systems</button>
+    <button id="pgL" data-page="lessons" data-t="pgL">Animated lessons</button>
     <button id="pgB" data-page="library" data-t="pgB">Protocol library</button>
     <button id="pgN" data-page="numbers" data-t="pgN">Ports &amp; numbers</button>
   </nav>
@@ -79,8 +77,6 @@
   </div>
 </section>
 
-<section id="osView" class="osv" data-theme="light" hidden aria-label="Operating systems"></section>
-
 <section id="numView" class="page" hidden>
   <div class="phead">
     <div><h1 data-t="numT">Ports &amp; numbers</h1><p data-t="numSub">Well-known TCP/UDP ports, IP protocol numbers and EtherTypes.</p></div>
@@ -99,16 +95,14 @@
   <span data-t="docip">Addresses use documentation ranges (RFC 5737)</span>
 </footer>
 </div>
-<script src="nodes.js?v=3"></script>
-<script src="data.js?v=3"></script>
-<script src="data2.js?v=3"></script>
-<script src="lib/lib1.js?v=3"></script>
-<script src="lib/lib2.js?v=3"></script>
-<script src="lib/lib3.js?v=3"></script>
-<script src="lib/lib4.js?v=3"></script>
-<script src="numbers.js?v=3"></script>
-<script src="os/lessons.js?v=3"></script>
-<script src="os/engine.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="nodes.js?v=2"></script>
+<script src="data.js?v=2"></script>
+<script src="data2.js?v=2"></script>
+<script src="lib/lib1.js?v=2"></script>
+<script src="lib/lib2.js?v=2"></script>
+<script src="lib/lib3.js?v=2"></script>
+<script src="lib/lib4.js?v=2"></script>
+<script src="numbers.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
