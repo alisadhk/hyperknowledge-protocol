@@ -3,7 +3,11 @@
  background:var(--bg);color:var(--fg);font-family:var(--font);direction:ltr;text-align:left}
 .osv[data-theme=dark]{--bg:#141110;--fg:#f0e6dd;--dim:#8d7f74;--line:#2e2622;--clay:#e0855a;--clay2:#f0a877;--cream:#3a2f28;--pad:#241d19}
 .osv *{box-sizing:border-box}
-.osv .os-app{height:calc(100vh - 66px);height:calc(100dvh - 66px)}
+/* app height is set below, under the header */
+.osv .lk{transition:opacity .45s ease}
+.osv .lk.off{opacity:0}
+.osv .lk.in{animation:os-lin .6s ease both}
+@keyframes os-lin{from{opacity:0}to{opacity:1}}
 /* undo the protocol pages' global table and heading rules inside this tab */
 .osv th{position:static;font:600 12.5px var(--font);color:var(--fg)}
 .osv td{white-space:normal}
@@ -21,7 +25,7 @@
 .osv .lk-reach .ln{fill:none;stroke:var(--clay2);stroke-width:1.6;stroke-dasharray:2 5}
 .osv .lk-tie .ln{fill:none;stroke:var(--fg);stroke-width:1.4;opacity:.5}
 .osv body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);overflow:hidden}
-.osv .os-app{display:grid;grid-template-columns:210px 1fr 400px;height:100vh}
+.osv .os-app{display:grid;grid-template-columns:210px 1fr 400px;grid-template-rows:minmax(0,1fr);height:calc(100vh - 66px);height:calc(100dvh - 66px)}
 .osv .toc{overflow:auto;border-right:1px solid var(--line);padding:14px 10px;font-size:12.5px}
 .osv .toc h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
 .osv .toc a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none;line-height:1.35}
@@ -71,4 +75,4 @@
 @media (max-width:1000px){.osv .os-app{grid-template-columns:1fr;grid-template-rows:1fr 40vh}.osv .toc{display:none}.osv .os-panel{border-left:0;border-top:1px solid var(--line)}}
 .osv .ent{transform-box:fill-box;transform-origin:center}
 .osv .os-pick{display:none;font:inherit;font-size:13px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--pad);color:var(--fg);max-width:60%}
-@media (max-width:1000px){.osv .os-app{height:auto;display:flex;flex-direction:column}.osv .os-stage{height:62vh;min-height:360px}.osv .os-pick{display:block}}
+@media (max-width:1000px){.osv .os-app{height:auto;display:flex;flex-direction:column;grid-template-rows:none}.osv .os-stage{height:62vh;min-height:360px}.osv .os-pick{display:block}}
