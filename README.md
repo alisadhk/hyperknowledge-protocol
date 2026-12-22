@@ -16,6 +16,7 @@ An interactive, bilingual (English / العربية) explorer and encyclopedia o
 | Section | What you get |
 |---|---|
 | **Animated lessons** | Pick a protocol and watch its packets travel across an isometric network map. Every lesson is split into steps with a plain explanation, a Wireshark-style packet list, a sequence diagram view and the encapsulation of each packet (Ethernet → IP → TCP/UDP → application). |
+| **Operating systems** | OS Visualized: 55 animated operating system lessons (processes, scheduling, synchronization, memory, storage, file systems, security, virtualization). A self-contained app in `os/`, shown in its own tab. |
 | **Protocol library** | 178 protocols grouped in 22 categories, from Ethernet and STP to BGP, TACACS+, IEC 61850 and MikroTik Winbox. Each entry lists its layer, ports or numbers, standard, a short explanation in English and Arabic, and all its variants and sub-protocols (for example STP → RSTP → MSTP → PVST+ / Rapid-PVST+, or HSRP v1 / v2, VRRP v2 / v3, GLBP, CARP). |
 | **Ports & numbers** | Searchable tables of well-known TCP/UDP ports, IP protocol numbers and EtherTypes. |
 
@@ -61,7 +62,7 @@ Opening `index.html` directly from disk also works.
 | / or Ctrl+K | Search protocols |
 | [ / ] | Previous / next protocol |
 
-Links are shareable: `#dns`, `#hsrp`, `#library`, `#lib-qinq`, `#numbers`.
+Links are shareable: `#dns`, `#hsrp`, `#library`, `#lib-qinq`, `#numbers`, `#os`, `#os/what-is-an-os/1`.
 
 ## Publish on GitHub Pages (free)
 
@@ -83,6 +84,7 @@ data.js           animated lessons, part 1 (47 lessons)
 data2.js          animated lessons, part 2 (redundancy, STP variants, Q-in-Q, AAA, routing, tunnels, ops)
 lib/lib1-4.js     protocol library entries by category
 numbers.js        ports, IP protocol numbers and EtherTypes
+os/               Operating systems tab: compiled app (index.html, assets/), runs on its own too
 hk-mark.png       Hyper Knowledge mark
 docs/PROTOCOLS.md generated catalogue of everything above
 ```

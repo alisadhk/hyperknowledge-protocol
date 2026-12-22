@@ -8,7 +8,7 @@
 <link rel="icon" href="hk-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div class="app">
@@ -19,6 +19,7 @@
   </div>
   <nav class="tabs" aria-label="Sections">
     <button id="pgL" data-page="lessons" data-t="pgL">Animated lessons</button>
+    <button id="pgO" data-page="os" data-t="pgO">Operating systems</button>
     <button id="pgB" data-page="library" data-t="pgB">Protocol library</button>
     <button id="pgN" data-page="numbers" data-t="pgN">Ports &amp; numbers</button>
   </nav>
@@ -87,6 +88,8 @@
   <p class="src" data-t="numSrc">Sources: IANA Service Name and Port Number registry and Protocol Numbers registry (via the Debian netbase copy), IEEE EtherType registry. Only well-known entries are listed; the full registries are at iana.org.</p>
 </section>
 
+<section id="osView" hidden aria-label="Operating systems"></section>
+
 <footer>
   <span><b>Hyper Knowledge</b> · <span data-t="foot">Official MikroTik Training Center · Baghdad</span></span>
   <a href="https://hyperknowledge.info">hyperknowledge.info</a>
@@ -103,6 +106,6 @@
 <script src="lib/lib3.js?v=2"></script>
 <script src="lib/lib4.js?v=2"></script>
 <script src="numbers.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
