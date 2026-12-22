@@ -1,3 +1,8 @@
+/*!
+ * Hyper Knowledge Protocol
+ * © 2026 HK · Hyper Knowledge. All rights reserved except as granted by the MIT License (see LICENSE).
+ * https://hyperknowledge.info/ · https://github.com/alisadhk
+ */
 // More animated lessons: redundancy, spanning-tree variants, Q-in-Q, AAA, routing, tunnels, operations.
 (() => {
 const L = window.HK_PROTOCOLS;

@@ -1,3 +1,8 @@
+/*!
+ * Hyper Knowledge Protocol
+ * © 2026 HK · Hyper Knowledge. All rights reserved except as granted by the MIT License (see LICENSE).
+ * https://hyperknowledge.info/ · https://github.com/alisadhk
+ */
 // Network map: every device the lessons can use. x,y are positions on a 1600 x 1000 isometric board.
 window.HK_NODES = {
   ph:   {t:'phone',  x:110,  y:330, en:'Phone',            ar:'هاتف',            ip:'192.168.1.23'},

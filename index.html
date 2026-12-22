@@ -1,111 +1,158 @@
 <!DOCTYPE html>
+<!--
+  Hyper Knowledge Protocol
+  © 2026 HK · Hyper Knowledge. All rights reserved except as granted by the MIT License (see LICENSE).
+  https://hyperknowledge.info/ · https://github.com/alisadhk
+-->
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>HyperKnowledge Protocol</title>
-<meta name="claude:search" content="An interactive network protocol explorer and encyclopedia branded for hyperknowledge.info. Watch 66 protocols, from DNS and TCP to HSRP, Q-in-Q and TACACS+, move packet by packet on an isometric network map or sequence diagram, browse a categorised library of 178 protocols and 369 sub-protocols, and look up ports, IP protocol numbers and EtherTypes. Dark teal-black design, English and Arabic.">
+<title>Hyper Knowledge Protocol</title>
+<meta name="description" content="Learn how networks and operating systems work in animated 3D lessons: 66 protocols packet by packet, 55 operating-system topics, a library of 178 protocols and port tables. English and Arabic.">
+<meta name="author" content="HK · Hyper Knowledge">
+<meta name="copyright" content="© 2026 HK · Hyper Knowledge · https://hyperknowledge.info/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="hk-mark.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<meta name="theme-color" content="#060A0F">
+<link rel="canonical" href="https://alisadhk.github.io/hyperknowledge-protocol/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hyper Knowledge">
+<meta property="og:title" content="Hyper Knowledge Protocol">
+<meta property="og:description" content="Learn how networks and operating systems work in animated 3D lessons: 66 protocols packet by packet, 55 operating-system topics, a library of 178 protocols and port tables. English and Arabic.">
+<meta property="og:url" content="https://alisadhk.github.io/hyperknowledge-protocol/">
+<meta property="og:image" content="https://alisadhk.github.io/hyperknowledge-protocol/brand/og.png">
+<link rel="icon" href="brand/hk-icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/nexora-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=6">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('hkp-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 </head>
-<body>
+<body data-page="lessons">
 <div class="app">
-<header>
-  <div class="brand">
-    <img src="hk-mark.png" alt="Hyper Knowledge">
-    <div><b>hyperknowledge.info <span>Protocol</span></b><small data-t="tag">See how the network talks, packet by packet</small></div>
-  </div>
+<header class="top">
+  <a class="brand" href="#http" dir="ltr">
+    <span class="mark" role="img" aria-label="HK"></span>
+    <span class="bt"><b>hyperknowledge<i>.info</i></b><small>PROTOCOL</small></span>
+  </a>
   <nav class="tabs" aria-label="Sections">
-    <button id="pgL" data-page="lessons" data-t="pgL">Animated lessons</button>
-    <button id="pgO" data-page="os" data-t="pgO">Operating systems</button>
-    <button id="pgB" data-page="library" data-t="pgB">Protocol library</button>
-    <button id="pgN" data-page="numbers" data-t="pgN">Ports &amp; numbers</button>
+    <button data-page="lessons" data-t="pgL">Animated lessons</button>
+    <button data-page="os" data-t="pgO">Operating systems</button>
+    <button data-page="library" data-t="pgB">Protocol library</button>
+    <button data-page="numbers" data-t="pgN">Ports &amp; numbers</button>
   </nav>
-  <div class="osi" aria-label="OSI layer">
-    <span><span data-t="osi">OSI layer</span><b id="osiName">Application</b></span>
-    <ol id="osi"></ol>
-  </div>
   <div class="tools">
-    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-      <input id="q" type="search" autocomplete="off" placeholder="Search protocols" aria-label="Search protocols"><kbd>/</kbd></label>
-    <a class="btn only-m" href="#list" id="toList" data-t="protocols">Protocols</a>
-    <button class="btn" id="lang" aria-label="Switch language">عربي</button>
+    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" aria-label="Search"><kbd>/</kbd></label>
+    <button class="btn only-m" id="toList" data-t="browse">Browse</button>
+    <button class="btn sq" id="theme" data-tl="theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+    <button class="btn" id="lang">عربي</button>
+    <button class="btn" id="about" data-t="about">About</button>
   </div>
 </header>
 
-<main>
-  <section id="list" class="panel" aria-label="Protocols">
-    <div class="cats" id="cats" role="group"></div>
-    <ul id="plist"></ul>
+<main class="view" data-view="lessons">
+  <section class="panel side" aria-label="Protocols">
+    <div class="sh"><h2 data-t="protocols"></h2><span class="cnt" id="lCount"></span><div class="prog"><i id="lProg"></i></div></div><div class="cats" id="cats" role="group"></div>
+    <ul class="plist" id="plist"></ul>
   </section>
-
-  <section id="stage" class="panel">
+  <section id="stage" class="panel stage"><i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
     <div class="views" role="group" aria-label="View">
-      <button id="vNet" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg><span data-t="network">Network</span></button>
-      <button id="vSeq" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3v18M19 3v18M5 8h14l-3-3M19 15H5l3 3"/></svg><span data-t="sequence">Sequence</span></button>
+      <button id="vNet" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg><span data-t="network">Network</span></button>
+      <button id="vSeq" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18M19 3v18M5 8h14l-3-3M19 15H5l3 3"/></svg><span data-t="sequence">Sequence</span></button>
     </div>
     <div class="cap" aria-live="polite"><small id="capS"></small><b id="capT"></b></div>
-    <svg id="net" role="img" aria-label="Network diagram"></svg>
+    <svg id="net" class="scene" role="img" aria-label="Network diagram"></svg>
     <div id="seqWrap"><svg id="seq" class="sq"></svg></div>
     <div class="ctrl">
-      <button class="btn" id="bBack" aria-label="Previous step"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg></button>
-      <button class="btn pri" id="bPlay"><svg id="icPlay" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span id="tPlay">Play</span></button>
-      <button class="btn" id="bStep"><span data-t="step">Step</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button class="btn flip" id="bBack" data-tl="prev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button class="btn pri" id="bPlay"></button>
+      <button class="btn flip" id="bStep"><span data-t="step">Step</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
       <div class="bar" id="bar" role="slider" tabindex="0" aria-label="Timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div>
-      <button class="btn" id="speed" aria-label="Speed">1×</button>
+      <button class="btn mono" id="speed" aria-label="Speed">1×</button>
       <button class="btn" id="bReset" data-t="reset">Reset</button>
     </div>
   </section>
-
-  <aside id="info" class="panel" aria-live="polite"></aside>
-
-  <section id="table" class="panel">
-    <div class="th"><h2 data-t="flow">Packet flow</h2><div class="key" id="key"></div></div>
+  <aside id="info" class="panel info"></aside>
+  <section class="panel flow">
+    <div class="th"><h2 data-t="flow">Packet flow</h2><div class="key" id="key"></div>
+      <div class="osi" aria-label="OSI layer"><span data-t="osi">OSI layer</span><ol id="osi"></ol><b id="osiName"></b></div></div>
     <div class="tw"><table><thead><tr><th>No.</th><th>Time</th><th>Source</th><th>Destination</th><th>Protocol</th><th>Info</th><th>Size</th></tr></thead><tbody id="rows"></tbody></table></div>
   </section>
 </main>
 
-<section id="libView" class="page" hidden>
-  <div class="phead">
-    <div><h1 data-t="libT">Protocol library</h1><p id="libSub"></p></div>
-    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="lq" type="search" autocomplete="off" aria-label="Search the library"></label>
-  </div>
-  <div class="libgrid">
-    <nav id="lcats" class="panel" aria-label="Categories"></nav>
-    <div id="lcards"></div>
-  </div>
-</section>
+<main class="view noflow" data-view="os" hidden>
+  <section class="panel side" aria-label="Operating system lessons">
+    <div class="sh"><h2 data-t="osT"></h2><span class="cnt" id="osCount"></span><div class="prog"><i id="osProg"></i></div></div><ul class="plist" id="osList"></ul>
+  </section>
+  <section class="panel stage"><i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+    <div class="cap" aria-live="polite"><small id="osCapS"></small><b id="osCapT"></b></div>
+    <svg id="osNet" class="scene" role="img" aria-label="Lesson diagram"></svg>
+    <div class="ctrl">
+      <button class="btn flip" id="osBack" data-tl="prev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button class="btn pri" id="osPlay"></button>
+      <button class="btn flip" id="osStep"><span data-t="step">Step</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      <div class="bar" id="osBar" role="slider" tabindex="0" aria-label="Timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="osFill"></div><div class="knob" id="osKnob"></div></div>
+      <button class="btn mono" id="osSpeed" aria-label="Speed">1×</button>
+      <button class="btn" id="osReset" data-t="reset">Reset</button>
+    </div>
+  </section>
+  <aside id="osInfo" class="panel info"></aside>
+</main>
 
-<section id="numView" class="page" hidden>
-  <div class="phead">
-    <div><h1 data-t="numT">Ports &amp; numbers</h1><p data-t="numSub">Well-known TCP/UDP ports, IP protocol numbers and EtherTypes.</p></div>
-    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="nq" type="search" autocomplete="off" aria-label="Filter numbers"></label>
-  </div>
-  <div class="ntabs" role="group"><button data-n="ports" aria-pressed="true" data-t="nPorts">TCP / UDP ports</button><button data-n="proto" aria-pressed="false" data-t="nProto">IP protocol numbers</button><button data-n="eth" aria-pressed="false" data-t="nEth">EtherTypes</button></div>
-  <div class="panel tw2"><table id="ntable"></table></div>
-  <p class="src" data-t="numSrc">Sources: IANA Service Name and Port Number registry and Protocol Numbers registry (via the Debian netbase copy), IEEE EtherType registry. Only well-known entries are listed; the full registries are at iana.org.</p>
-</section>
+<main class="view pages" data-view="library" hidden>
+  <section class="panel side" aria-label="Categories"><div class="sh"><h2 data-t="libT"></h2></div><nav class="rows" id="lcats"></nav></section>
+  <section class="panel content"><div class="phead"><h1 data-t="libT">Protocol library</h1><p id="libSub"></p></div><div id="lcards"></div></section>
+</main>
 
-<section id="osView" hidden aria-label="Operating systems"></section>
+<main class="view pages" data-view="numbers" hidden>
+  <section class="panel side" aria-label="Tables"><div class="sh"><h2 data-t="tables"></h2></div><nav class="rows" id="ntabs"></nav></section>
+  <section class="panel content"><div class="phead"><h1 id="numHead"></h1><p data-t="numSub"></p></div><div class="tw2"><table id="ntable"></table></div><p class="src" data-t="numSrc"></p></section>
+</main>
 
 <footer>
-  <span><b>Hyper Knowledge</b> · <span data-t="foot">Official MikroTik Training Center · Baghdad</span></span>
-  <a href="https://hyperknowledge.info">hyperknowledge.info</a>
+  <span>© 2026 <b>HK</b> · Hyper Knowledge</span>
+  <a href="https://hyperknowledge.info/" target="_blank" rel="noopener">hyperknowledge.info</a>
+  <a href="https://github.com/alisadhk" target="_blank" rel="noopener">github.com/alisadhk</a>
   <span class="sp"></span>
-  <span data-t="keys">Keys: Space play · → step · ← back · R reset · V view · / search</span>
-  <span data-t="docip">Addresses use documentation ranges (RFC 5737)</span>
+  <span class="keys" data-t="keys"></span>
 </footer>
 </div>
-<script src="nodes.js?v=2"></script>
-<script src="data.js?v=2"></script>
-<script src="data2.js?v=2"></script>
-<script src="lib/lib1.js?v=2"></script>
-<script src="lib/lib2.js?v=2"></script>
-<script src="lib/lib3.js?v=2"></script>
-<script src="lib/lib4.js?v=2"></script>
-<script src="numbers.js?v=2"></script>
-<script src="app.js?v=4"></script>
+
+<dialog id="aboutBox" aria-labelledby="abT">
+  <button class="btn sq x" data-close data-tl="close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <span class="mark big" aria-hidden="true"></span>
+  <h1 id="abT" dir="ltr">HYPER KNOWLEDGE</h1>
+  <div data-lang="en">
+    <p>Hyper Knowledge Protocol teaches how networks and operating systems work, with animated 3D lessons you can stop, step through and open byte by byte.</p>
+    <p>Made by HK, the official MikroTik training center in Baghdad.</p>
+  </div>
+  <div data-lang="ar" hidden>
+    <p>موقع Hyper Knowledge Protocol يشرح كيف تعمل الشبكات وأنظمة التشغيل بدروس ثلاثية الأبعاد متحركة، توقفها وتتقدم بها خطوة خطوة وتفتح حزمها بايت بايت.</p>
+    <p>من إعداد HK، مركز تدريب MikroTik الرسمي في بغداد.</p>
+  </div>
+  <div class="person">
+    <span class="pav" aria-hidden="true">AT</span>
+    <div><b data-lang="en">Eng. Ali Thamer</b><b data-lang="ar" hidden>المهندس علي ثامر</b><span data-lang="en">NOC Manager</span><span data-lang="ar" hidden>مدير مركز عمليات الشبكة (NOC)</span></div>
+    <a class="btn" href="https://www.linkedin.com/in/ali-thamer-hk/" target="_blank" rel="noopener" dir="ltr"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9h4v12H3zM5 3a2.2 2.2 0 1 1 0 4.400A2.200 2.200 0 0 1 5 3zM9.500 9h3.800v1.700c.6-1.100 2-2 3.900-2 3.600 0 4.300 2.300 4.300 5.400V21h-4v-6.100c0-1.500 0-3-1.900-3s-2.100 1.400-2.100 2.900V21h-4z"/></svg>LinkedIn</a>
+  </div>
+  <ul class="stats"><li><b>66</b><span data-t="pgL"></span></li><li><b>55</b><span data-t="osT"></span></li><li><b>178</b><span data-t="libT"></span></li></ul>
+  <div class="links"><a class="btn pri" href="https://hyperknowledge.info/" target="_blank" rel="noopener" dir="ltr">hyperknowledge.info</a><a class="btn" href="https://github.com/alisadhk" target="_blank" rel="noopener" dir="ltr">github.com/alisadhk</a></div>
+  <p class="legal" data-lang="en">© 2026 HK · Hyper Knowledge. Code under the MIT license; the Hyper Knowledge name and logo are not included in it. Fonts: Nexora Sans (based on Inter) and IBM Plex Sans Arabic, SIL Open Font License.</p>
+  <p class="legal" data-lang="ar" hidden>© 2026 HK · Hyper Knowledge. الكود برخصة MIT، ولا تشمل الرخصة اسم Hyper Knowledge وشعاره. الخطوط: Nexora Sans (مبني على Inter) و IBM Plex Sans Arabic برخصة SIL Open Font License.</p>
+</dialog>
+<script src="core.js?v=6"></script>
+<script src="shapes.js?v=6"></script>
+<script src="layout.js?v=6"></script>
+<script src="nodes.js?v=6"></script>
+<script src="data.js?v=6"></script>
+<script src="data2.js?v=6"></script>
+<script src="lib/lib1.js?v=6"></script>
+<script src="lib/lib2.js?v=6"></script>
+<script src="lib/lib3.js?v=6"></script>
+<script src="lib/lib4.js?v=6"></script>
+<script src="numbers.js?v=6"></script>
+<script src="wire.js?v=6"></script>
+<script src="os/lessons.js?v=6"></script>
+<script src="os/lessons.ar.js?v=6"></script>
+<script src="os/look.js?v=6"></script>
+<script src="os/engine.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

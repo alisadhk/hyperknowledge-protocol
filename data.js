@@ -1,3 +1,8 @@
+/*!
+ * Hyper Knowledge Protocol
+ * © 2026 HK · Hyper Knowledge. All rights reserved except as granted by the MIT License (see LICENSE).
+ * https://hyperknowledge.info/ · https://github.com/alisadhk
+ */
 // Protocol lessons. Each step: [title EN, title AR, text EN, text AR, ...packets]
 // Packet: 'from>to|TYPE|info|bytes'
 (() => {

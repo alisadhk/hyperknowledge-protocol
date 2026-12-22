@@ -1,8 +1,14 @@
+/*!
+ * Hyper Knowledge Protocol
+ * © 2026 HK · Hyper Knowledge. All rights reserved except as granted by the MIT License (see LICENSE).
+ * https://hyperknowledge.info/ · https://github.com/alisadhk
+ */
+// Protocol lessons, library, numbers, and everything the tabs share (search, theme, language, about).
 {
+const H = window.HK, {esc, store, layout: LY} = H, OS = H.os;
 const N = window.HK_NODES, LINKS = window.HK_LINKS, PR = window.HK_PROTOCOLS, CATS = window.HK_CATS, STK = window.HK_STACK, FAM = window.HK_FAM;
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const COL = {name:'#7cc4ff', link:'#5fd8b8', app:'#efd0a6', sec:'#ff907f', ctl:'#bcadff'};
+const COL = {name:'var(--name)', link:'var(--link)', app:'var(--app)', sec:'var(--sec)', ctl:'var(--ctl)'};
 const FAMN = {name:{en:'Naming & time',ar:'الأسماء والوقت'}, link:{en:'Link & transport',ar:'الربط والنقل'}, app:{en:'Application',ar:'التطبيقات'}, sec:{en:'Security',ar:'الأمان'}, ctl:{en:'Control',ar:'التحكم'}};
 const CATC = {core:'link', lan:'ctl', ha:'ctl', route:'ctl', app:'app', sec:'sec', ops:'name'};
 const OSI = {en:['Physical','Data link','Network','Transport','Session','Presentation','Application'], ar:['الفيزيائية','ربط البيانات','الشبكة','النقل','الجلسة','العرض','التطبيقات']};
@@ -11,24 +17,23 @@ const T = {
    foot:'Official MikroTik Training Center · Baghdad', keys:'Keys: Space play · → step · ← back · R reset · V view · / search', docip:'Addresses use documentation ranges (RFC 5737)',
    play:'Play', pause:'Pause', search:'Search protocols', layer:'Layer', port:'Port', transport:'Transport', rfc:'Defined in', steps:'Steps', stepOf:(a,b)=>`Step ${a} of ${b}`,
    inStep:'Packets in this step', packet:'Packet', backStep:'Back to the step', overview:'Overview', enc:'Encapsulation, outermost first', from:'From', to:'To', size:'Size', time:'Time', info:'Info',
-   hint:'Press Play to watch every step, or Step to go one stage at a time. Click any packet to open its layers.', none:'No protocols match that search.', ready:'Ready', noPk:'No packets in this step: read the note, then continue.', lang:'عربي', empty:'Press Play or Step to send the first packet.',
+   hint:'Press Play to watch every step, or Step to go one stage at a time. Click any packet to open its layers.', none:'No protocols match that search.', ready:'Ready', noPk:'No packets in this step: read the note, then continue.', lang:'عربي', prev:'Back', next:'Next', lesson:'Lesson', keyPts:'Key points', bytes:'Byte by byte', bytesN:n=>`${n} bytes on the wire`, more:n=>`+ ${n} bytes of data`, noteenc:'Encrypted: only the two ends can read this part.', notelen:'Carried as data. The lesson does not list its bytes.', notetag:'Tag added by the switch; the lesson does not set a VLAN ID here.', bytesNote:'Built from this lesson\'s addresses, lengths and flags. Values marked “sample” differ on a real network.', searchO:'Search OS lessons', theme:'Light or dark', about:'About', doneN:'completed', close:'Close', browse:'Browse', osT:'Operating systems', tables:'Tables', empty:'Press Play or Step to send the first packet.',
    pgL:'Animated lessons', pgO:'Operating systems', pgB:'Protocol library', pgN:'Ports & numbers', libT:'Protocol library', numT:'Ports & numbers', numSub:'Well-known TCP/UDP ports, IP protocol numbers and EtherTypes.',
    nPorts:'TCP / UDP ports', nProto:'IP protocol numbers', nEth:'EtherTypes', numSrc:'Sources: IANA Service Name and Port Number registry and Protocol Numbers registry (via the Debian netbase copy), IEEE EtherType registry. Only well-known entries are listed; the full registries are at iana.org.',
-   libSub:(a,b,c)=>`${a} protocols and ${b} variants and sub-protocols in ${c} categories, each explained in English and Arabic.`, allCats:'All categories', watch:'Watch it animated', vars:'Variants and sub-protocols', std:'Standard', ports:'Ports / numbers', readLib:'Read more in the library', libSearch:'Search 178 protocols, ports, RFCs', numSearch:'Filter by number or name', noLib:'Nothing matches that search.',
+   libSub:(a,b,c)=>`${a} protocols and ${b} variants and sub-protocols in ${c} categories, each explained in English and Arabic.`, allCats:'All categories', watch:'Watch it animated', vars:'Variants and sub-protocols', std:'Standard', ports:'Ports / numbers', readLib:'Read more in the library', libSearch:'Search the library', numSearch:'Filter by number or name', noLib:'Nothing matches that search.',
    hPort:'Port', hTr:'Transport', hSvc:'Service', hAlias:'Also known as', hDesc:'Description', hNum:'Number', hName:'Name', hVal:'Value'},
  ar:{tag:'شاهد كيف تتكلم الشبكة، حزمة بعد حزمة', osi:'طبقة OSI', protocols:'البروتوكولات', network:'الشبكة', sequence:'التسلسل', step:'خطوة', reset:'إعادة', flow:'تدفق الحزم',
    foot:'مركز تدريب MikroTik الرسمي · بغداد', keys:'الاختصارات: Space تشغيل · → خطوة · ← رجوع · R إعادة · V العرض · / بحث', docip:'العناوين من نطاقات التوثيق (RFC 5737)',
    play:'تشغيل', pause:'إيقاف', search:'ابحث عن بروتوكول', layer:'الطبقة', port:'المنفذ', transport:'النقل', rfc:'المرجع', steps:'الخطوات', stepOf:(a,b)=>`الخطوة ${a} من ${b}`,
    inStep:'حزم هذه الخطوة', packet:'حزمة', backStep:'رجوع للخطوة', overview:'نظرة عامة', enc:'التغليف، من الخارج للداخل', from:'من', to:'إلى', size:'الحجم', time:'الوقت', info:'التفاصيل',
-   hint:'اضغط تشغيل لمشاهدة كل الخطوات، أو خطوة للتقدم مرحلة واحدة. اضغط على أي حزمة لترى طبقاتها.', none:'لا يوجد بروتوكول بهذا الاسم.', ready:'جاهز', noPk:'لا توجد حزم في هذه الخطوة: اقرأ الشرح ثم تابع.', lang:'English', empty:'اضغط تشغيل أو خطوة لإرسال أول حزمة.',
+   hint:'اضغط تشغيل لمشاهدة كل الخطوات، أو خطوة للتقدم مرحلة واحدة. اضغط على أي حزمة لترى طبقاتها.', none:'لا يوجد بروتوكول بهذا الاسم.', ready:'جاهز', noPk:'لا توجد حزم في هذه الخطوة: اقرأ الشرح ثم تابع.', lang:'English', prev:'رجوع', next:'التالي', lesson:'الدرس', keyPts:'أهم النقاط', bytes:'بايت بايت', bytesN:n=>`${n} بايت على السلك`, more:n=>`+ ${n} بايت من البيانات`, noteenc:'مشفّر: لا يقرأ هذا الجزء إلا الطرفان.', notelen:'محمول كبيانات، والدرس لا يذكر بايتاته.', notetag:'علامة يضيفها السويج، والدرس لا يحدد رقم VLAN هنا.', bytesNote:'مبنية من عناوين هذا الدرس وأطواله وأعلامه. القيم المعلّمة sample تختلف في الشبكة الحقيقية.', searchO:'ابحث في دروس الأنظمة', theme:'فاتح أو داكن', about:'حول الموقع', doneN:'مكتمل', close:'إغلاق', browse:'تصفّح', osT:'أنظمة التشغيل', tables:'الجداول', empty:'اضغط تشغيل أو خطوة لإرسال أول حزمة.',
    pgL:'الدروس المتحركة', pgO:'أنظمة التشغيل', pgB:'مكتبة البروتوكولات', pgN:'المنافذ والأرقام', libT:'مكتبة البروتوكولات', numT:'المنافذ والأرقام', numSub:'منافذ TCP و UDP المعروفة وأرقام بروتوكولات IP وأنواع الإيثرنت.',
    nPorts:'منافذ TCP / UDP', nProto:'أرقام بروتوكولات IP', nEth:'أنواع EtherType', numSrc:'المصادر: سجل أسماء الخدمات والمنافذ وسجل أرقام البروتوكولات من IANA (عبر نسخة Debian netbase)، وسجل EtherType من IEEE. القائمة تضم المعروف فقط، والسجلات الكاملة في iana.org.',
-   libSub:(a,b,c)=>`${a} بروتوكول و${b} نوعاً فرعياً في ${c} تصنيفاً، كلها مشروحة بالعربي والإنجليزي.`, allCats:'كل التصنيفات', watch:'شاهده متحركاً', vars:'الأنواع والبروتوكولات الفرعية', std:'المعيار', ports:'المنافذ / الأرقام', readLib:'اقرأ المزيد في المكتبة', libSearch:'ابحث في 178 بروتوكولاً والمنافذ و RFC', numSearch:'صفّ حسب الرقم أو الاسم', noLib:'لا توجد نتائج لهذا البحث.',
+   libSub:(a,b,c)=>`${a} بروتوكول و${b} نوعاً فرعياً في ${c} تصنيفاً، كلها مشروحة بالعربي والإنجليزي.`, allCats:'كل التصنيفات', watch:'شاهده متحركاً', vars:'الأنواع والبروتوكولات الفرعية', std:'المعيار', ports:'المنافذ / الأرقام', readLib:'اقرأ المزيد في المكتبة', libSearch:'ابحث في المكتبة', numSearch:'صفّ حسب الرقم أو الاسم', noLib:'لا توجد نتائج لهذا البحث.',
    hPort:'المنفذ', hTr:'النقل', hSvc:'الخدمة', hAlias:'أسماء أخرى', hDesc:'الوصف', hNum:'الرقم', hName:'الاسم', hVal:'القيمة'}
 };
 
-let lang = 'en';
-try { lang = localStorage.getItem('hkp-lang') || 'en'; } catch (e) {}
+let lang = store.get('hkp-lang', 'en');
 const t$ = k => T[lang][k];
 const nm = id => N[id][lang];
 
@@ -45,100 +50,24 @@ function route(a, b) {
   for (let c = b; c != null; c = prev[c]) path.unshift(c);
   return (rc[key] = path[0] === a ? path : [a, b]);
 }
-const dist = (a, b) => Math.hypot(N[a].x - N[b].x, N[a].y - N[b].y);
-const plen = p => p.reduce((s, n, i) => i ? s + dist(p[i - 1], n) : 0, 0);
-function along(path, len, u) {
-  let d = u * len;
-  for (let i = 1; i < path.length; i++) {
-    const s = dist(path[i - 1], path[i]);
-    if (d <= s || i === path.length - 1) { const f = s ? Math.min(1, d / s) : 1, A = N[path[i - 1]], B = N[path[i]]; return [A.x + (B.x - A.x) * f, A.y + (B.y - A.y) * f - 40]; }
-    d -= s;
-  }
-  const L = N[path[path.length - 1]]; return [L.x, L.y - 40];
-}
-
-/* ── isometric drawing ── */
-const I = (x, y, a, b, c) => [x + (a - b) * 0.866, y + (a + b) * 0.5 - c];
-const pts = a => a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
-const poly = (cls, a) => `<polygon class="${cls}" points="${pts(a)}"/>`;
-const ln = (p, q, cls = 'dl') => `<line class="${cls}" x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}"/>`;
-function box(x, y, w, d, h, z = 0) {
-  const a = w / 2, b = d / 2;
-  return poly('fr', [I(x,y,a,-b,z), I(x,y,a,b,z), I(x,y,a,b,z+h), I(x,y,a,-b,z+h)]) +
-         poly('fl', [I(x,y,-a,b,z), I(x,y,a,b,z), I(x,y,a,b,z+h), I(x,y,-a,b,z+h)]) +
-         poly('ft', [I(x,y,-a,-b,z+h), I(x,y,a,-b,z+h), I(x,y,a,b,z+h), I(x,y,-a,b,z+h)]);
-}
-const shadow = (x, y, w, d) => { const a = w / 2 + 6, b = d / 2 + 6; return poly('sh', [I(x+16,y+4,-a,-b,0), I(x+16,y+4,a,-b,0), I(x+16,y+4,a,b,0), I(x+16,y+4,-a,b,0)]); };
-function device(id) {
-  const n = N[id], x = n.x, y = n.y; let s = '';
-  switch (n.t) {
-    case 'srv': {
-      s += shadow(x, y, 34, 34) + box(x, y, 34, 34, 74);
-      for (let z = 14; z <= 62; z += 12) s += ln(I(x,y,17,-12,z), I(x,y,17,12,z));
-      for (let z = 14; z <= 62; z += 12) s += `<circle class="led" cx="${I(x,y,-10,17,z)[0].toFixed(1)}" cy="${I(x,y,-10,17,z)[1].toFixed(1)}" r="1.8"/>`;
-      break; }
-    case 'rtr': {
-      s += shadow(x, y, 56, 40) + ln(I(x,y,-18,-14,16), I(x,y,-18,-14,46)) + ln(I(x,y,18,-14,16), I(x,y,18,-14,46)) + box(x, y, 56, 40, 16);
-      for (let i = 0; i < 4; i++) { const p = I(x,y,-18 + i * 9,20,8); s += `<circle class="led" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.8"/>`; }
-      break; }
-    case 'core': {
-      s += shadow(x, y, 66, 66) + box(x, y, 66, 66, 24);
-      const c = I(x,y,0,0,24);
-      s += `<ellipse class="dl" cx="${c[0]}" cy="${c[1]}" rx="22" ry="12"/>` + ln(I(x,y,-14,0,24), I(x,y,14,0,24)) + ln(I(x,y,0,-14,24), I(x,y,0,14,24));
-      break; }
-    case 'sw': {
-      s += shadow(x, y, 96, 30) + box(x, y, 96, 30, 13);
-      for (let i = -42; i <= 36; i += 9) s += poly('sc', [I(x,y,i,15,3), I(x,y,i+6,15,3), I(x,y,i+6,15,9), I(x,y,i,15,9)]);
-      break; }
-    case 'laptop': {
-      s += shadow(x, y, 54, 38) + poly('fl', [I(x,y,-27,-19,4), I(x,y,27,-19,4), I(x,y,27,-27,44), I(x,y,-27,-27,44)]) +
-           poly('sc', [I(x,y,-23,-20,8), I(x,y,23,-20,8), I(x,y,23,-26,40), I(x,y,-23,-26,40)]) + box(x, y, 54, 38, 4);
-      for (let i = -12; i <= 6; i += 6) s += ln(I(x,y,-18,i,4), I(x,y,18,i,4));
-      break; }
-    case 'phone': {
-      s += shadow(x, y, 22, 8) + box(x, y, 22, 8, 42) + poly('sc', [I(x,y,-8,4,6), I(x,y,8,4,6), I(x,y,8,4,38), I(x,y,-8,4,38)]);
-      break; }
-    case 'ap': {
-      s += shadow(x, y, 38, 38) + box(x, y, 38, 38, 7);
-      const c = I(x,y,0,0,12);
-      for (const r of [12, 22, 32]) s += `<path class="dl" d="M${c[0]-r} ${c[1]-r*0.2} Q${c[0]} ${c[1]-r*1.1} ${c[0]+r} ${c[1]-r*0.2}"/>`;
-      break; }
-    case 'cam': {
-      s += shadow(x, y, 16, 16) + ln(I(x,y,0,0,0), I(x,y,0,0,36)) + box(x, y, 18, 36, 14, 36);
-      const l = I(x,y,0,18,43); s += `<ellipse class="sc" cx="${l[0]}" cy="${l[1]}" rx="6" ry="5"/>`;
-      break; }
-    case 'plc': {
-      s += shadow(x, y, 48, 26) + box(x, y, 48, 26, 40);
-      for (let i = -14; i <= 14; i += 9) s += ln(I(x,y,i,13,6), I(x,y,i,13,34));
-      break; }
-    case 'tv': {
-      s += shadow(x, y, 44, 30) + box(x, y, 44, 30, 10);
-      const p = I(x,y,14,15,5); s += `<circle class="led" cx="${p[0]}" cy="${p[1]}" r="2"/>`;
-      break; }
-  }
-  const ring = `<ellipse class="ring" cx="${x}" cy="${y}" rx="58" ry="32"/>`;
-  return `<g class="nd" id="n-${id}">${ring}${s}<text class="nl" x="${x}" y="${y + 40}" text-anchor="middle">${esc(nm(id))}</text><text class="ni" x="${x}" y="${y + 58}" text-anchor="middle" direction="ltr">${esc(n.ip)}</text></g>`;
-}
-
-/* ── build the board ── */
+/* ── the stage: only this lesson's devices, placed close together ── */
 const svg = $('net');
+const isIp = s => /^\d+\./.test(s);
+let place = {}, wires = {};
+const wireOf = (a, b) => wires[a + '>' + b];
 function board() {
-  // a taller grid: repeat the pattern down the board
-  const grid = `<g class="grid" transform="translate(0,0)">${gridLines()}</g>`;
-  const areas = [['Office LAN','الشبكة المحلية',230,260],['Internet','الإنترنت',1000,640],['Hosting','الاستضافة',1480,520]]
-    .map(a => `<text class="cloudt" x="${a[2]}" y="${a[3]}" text-anchor="middle">${esc(lang === 'ar' ? a[1] : a[0])}</text>`).join('');
-  const links = LINKS.map(([a, b]) => `<line class="lnk" id="l-${a}-${b}" x1="${N[a].x}" y1="${N[a].y}" x2="${N[b].x}" y2="${N[b].y}"/>`).join('');
-  const nodes = Object.keys(N).sort((a, b) => N[a].y - N[b].y).map(device).join('');
-  svg.innerHTML = grid + areas + `<g>${links}</g><g>${nodes}</g><g id="pk"></g>`;
-}
-function gridLines() {
-  let s = '';
-  const X0 = -800, X1 = 2400, Y0 = -400, Y1 = 1500, k = 0.57735, step = 70;
-  for (let c = Y0 - (X1 - X0) * k; c <= Y1 + (X1 - X0) * k; c += step) {
-    s += `<line x1="${X0}" y1="${(c + X0 * k).toFixed(0)}" x2="${X1}" y2="${(c + X1 * k).toFixed(0)}"/>`;
-    s += `<line x1="${X0}" y1="${(c - X0 * k).toFixed(0)}" x2="${X1}" y2="${(c - X1 * k).toFixed(0)}"/>`;
-  }
-  return s;
+  const act = pNodes(S.p), edges = new Map();
+  S.tl.ev.forEach(e => e.path.forEach((n, i) => { if (i) { const p = [e.path[i - 1], n].sort(); edges.set(p.join('-'), p); } }));
+  LINKS.forEach(([a, b]) => { if (act.has(a) && act.has(b)) { const p = [a, b].sort(); if (![...edges.values()].some(x => x.includes(a)) || ![...edges.values()].some(x => x.includes(b))) edges.set(p.join('-'), p); } });
+  place = {};
+  for (const id of act) { const n = N[id], [u, v] = LY.toUV(n.x, n.y), [w, d] = H.FOOT[n.t]; place[id] = {u, v, w: H.slabW(nm(id), w - 34), d: Math.max(d, isIp(N[id].ip) ? 132 : 104), tall: H.TALL[n.t]}; }
+  LY.settle(place, [...edges.values()], 150, 84);
+  wires = {};
+  let cables = '';
+  for (const [key, [a, b]] of edges) { const c = LY.cable(place, a, b); wires[a + '>' + b] = {id: key, pts: c}; wires[b + '>' + a] = {id: key, pts: [...c].reverse()}; cables += `<g class="lnk solid" id="l-${key}">${H.cableArt(c)}</g>`; }
+  S.tl.ev.forEach(e => { e.pts = e.path.slice(1).flatMap((n, i) => { const w = wireOf(e.path[i], n); return w ? (i ? w.pts.slice(1) : w.pts) : []; }); e.len = LY.length(e.pts); });
+  const ids = Object.keys(place).sort((a, b) => place[a].u + place[a].v - place[b].u - place[b].v);
+  svg.innerHTML = H.grid(-900, 2500, -700, 1700) + cables + ids.map(id => { const p = place[id], [x, y] = LY.toXY(p.u, p.v); const holo = H.HOLO[id] || []; return `<g class="nd" id="n-${id}" style="--a:var(--n-${holo[1] || H.NEON[N[id].t]})">${H.slab(x, y, p.w, p.d, nm(id), N[id].ip)}<g class="body">${H.DEV[N[id].t](x, y, {ic: holo[0]})}</g></g>`; }).join('') + '<g id="pk"></g>';
 }
 
 /* ── state ── */
@@ -150,14 +79,14 @@ function timeline(p) {
   const ev = [], st = []; let t = 300, sim = 0;
   p.s.forEach((s, i) => {
     const a = t, pk = s.slice(4);
-    if (!pk.length) t += 1900;
     pk.forEach(str => {
       const [ft, k, info, size] = str.split('|'), [f, to] = ft.split('>');
-      const path = route(f, to), len = plen(path), dur = Math.max(700, Math.min(2400, len / 0.6));
+      const path = route(f, to), dur = Math.min(2600, 650 + (path.length - 1) * 480);
       sim += (path.length - 1) * 2.9 + 0.4;
-      ev.push({i, f, to, k, info, size: +size, path, len, t0: t, t1: t + dur, sim, fam: FAM(k)});
+      ev.push({i, f, to, k, info, size: +size, path, t0: t, t1: t + dur, sim, fam: FAM(k)});
       t += dur + 170;
     });
+    t = Math.max(t, a + H.readMs(lang === 'ar' ? s[3] : s[2]));
     st.push({a, b: t});
     t += 520;
   });
@@ -169,11 +98,7 @@ const pNodes = p => { const s = new Set(p.nodes); S.tl.ev.forEach(e => e.path.fo
 function select(id, keepHash) {
   const p = PR.find(x => x.id === id) || PR.find(x => x.id === 'http');
   S.p = p; S.tl = timeline(p); S.t = 0; S.playing = false; S.stopAt = null; S.sel = null; S.cur = -2; S.flyKey = S.rowKey = S.infoKey = '';
-  const act = pNodes(p), edges = new Set();
-  S.tl.ev.forEach(e => e.path.forEach((n, i) => { if (i) edges.add(e.path[i - 1] + '-' + n).add(n + '-' + e.path[i - 1]); }));
-  for (const id of Object.keys(N)) $('n-' + id).classList.toggle('off', !act.has(id));
-  LINKS.forEach(([a, b]) => $(`l-${a}-${b}`).classList.toggle('act', edges.has(a + '-' + b)));
-  $('pk').innerHTML = ''; pool.clear();
+  pool.clear(); board();
   osi(); list(); seqBuild(); ticks(); focus(); snap = true;
   if (!keepHash && location.hash.slice(1) !== p.id) { try { history.replaceState(null, '', '#' + p.id); } catch (e) { location.hash = p.id; } }
   frame(0, true);
@@ -185,13 +110,9 @@ function focus() {
   if (S.cur >= 0) { const ev = S.tl.ev.filter(e => e.i === S.cur); ids = ev.length ? [...new Set(ev.flatMap(e => e.path))] : [...pNodes(S.p)]; }
   else ids = [...pNodes(S.p)];
   if (S.sel != null) ids = S.tl.ev[S.sel].path;
-  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-  ids.forEach(i => { x0 = Math.min(x0, N[i].x); x1 = Math.max(x1, N[i].x); y0 = Math.min(y0, N[i].y); y1 = Math.max(y1, N[i].y); });
-  x0 -= 130; x1 += 130; y0 -= 150; y1 += 110;
-  let w = Math.max(560, x1 - x0), h = Math.max(380, y1 - y0);
-  const r = svg.clientWidth / Math.max(1, svg.clientHeight) || 1.6;
-  if (w / h < r) w = h * r; else h = w / r;
-  tgt.x = (x0 + x1) / 2 - w / 2; tgt.y = (y0 + y1) / 2 - h / 2; tgt.w = w; tgt.h = h;
+  if (Object.keys(place).length <= 7) ids = Object.keys(place);   // small network: keep every device in view
+  const cur = S.sel != null ? [S.tl.ev[S.sel]] : S.tl.ev.filter(e => e.i === S.cur);
+  Object.assign(tgt, LY.view(LY.bounds(ids.map(i => place[i]), cur.flatMap(e => e.pts)), svg));
 }
 let snap = true;
 
@@ -200,15 +121,11 @@ const pool = new Map();
 function pkEl(e, idx) {
   let g = pool.get(idx);
   if (!g) {
-    const c = COL[e.fam], w = e.k.length * 7.6 + 14;
-    g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    g.setAttribute('class', 'pk');
-    g.innerHTML = `<circle class="halo" r="20" fill="${c}"/><circle class="core" r="8" fill="${c}"/><rect x="${-w / 2}" y="-38" width="${w}" height="20" rx="6" fill="${c}"/><text y="-24" text-anchor="middle">${esc(e.k)}</text>`;
-    $('pk').appendChild(g); pool.set(idx, g);
+    g = H.packet(e.k, COL[e.fam]); $('pk').appendChild(g); pool.set(idx, g);
   }
   return g;
 }
-const ease = u => u < .5 ? 2 * u * u : 1 - ((-2 * u + 2) ** 2) / 2;
+const ease = H.ease;
 
 /* ── frame ── */
 let last = 0;
@@ -219,7 +136,7 @@ function loop(now) {
     if (S.stopAt != null && S.t >= S.stopAt) { S.t = S.stopAt; S.stopAt = null; setPlay(false); }
     if (S.t >= S.tl.total) { S.t = S.tl.total; setPlay(false); }
   }
-  frame(dt);
+  if (S.page === 'lessons') frame(dt); else OS.frame(dt);
   requestAnimationFrame(loop);
 }
 function curStep() {
@@ -241,25 +158,26 @@ function frame(dt, force) {
   ev.forEach((e, i) => {
     if (S.t >= e.t0 && S.t < e.t1) {
       fly.push(i);
-      const [x, y] = along(e.path, e.len, ease((S.t - e.t0) / (e.t1 - e.t0)));
-      pkEl(e, i).setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+      const u = ease((S.t - e.t0) / (e.t1 - e.t0));
+      H.movePacket(pkEl(e, i), e.pts, e.len, u, 1.6);
     }
   });
   for (const [i, g] of pool) if (!fly.includes(i)) { g.remove(); pool.delete(i); }
   const fk = fly.join(',');
   if (fk !== S.flyKey) {
     S.flyKey = fk;
-    document.querySelectorAll('.nd.hot').forEach(n => n.classList.remove('hot'));
-    document.querySelectorAll('.lnk.hot').forEach(n => n.classList.remove('hot'));
+    svg.querySelectorAll('.nd.hot').forEach(n => n.classList.remove('hot'));
+    svg.querySelectorAll('.lnk.hot').forEach(n => n.classList.remove('hot'));
     fly.forEach(i => {
       const e = ev[i]; $('n-' + e.f).classList.add('hot'); $('n-' + e.to).classList.add('hot');
-      e.path.forEach((n, j) => { if (j) { const a = $(`l-${e.path[j - 1]}-${n}`) || $(`l-${n}-${e.path[j - 1]}`); a && a.classList.add('hot'); } });
+      e.path.forEach((n, j) => { if (j) { const w = wireOf(e.path[j - 1], n); if (w) $('l-' + w.id).classList.add('hot'); } });
     });
   }
   rows(); seqFrame(); info(); cap();
   const f = total ? S.t / total * 100 : 0;
   $('fill').style.width = f + '%'; $('knob').style.insetInlineStart = f + '%'; $('bar').setAttribute('aria-valuenow', Math.round(f));
   $('bBack').disabled = S.t <= 0;
+  if (S.t >= total && total) markDone(S.p.id);
 }
 
 /* ── table ── */
@@ -269,7 +187,7 @@ function rows() {
   const key = shown.map(([e, i]) => i + (S.t < e.t1 ? 'f' : '')).join() + '|' + S.sel + lang;
   if (key === S.rowKey) return; S.rowKey = key;
   const tb = $('rows');
-  if (!shown.length) { tb.innerHTML = `<tr class="empty"><td colspan="7">${esc(t$('empty'))}</td></tr>`; return; }
+  if (!shown.length) { tb.innerHTML = `<tr class="empty"><td colspan="7" dir="auto">${esc(t$('empty'))}</td></tr>`; return; }
   tb.innerHTML = shown.map(([e, i]) => `<tr data-i="${i}" class="${S.t < e.t1 ? 'fly' : ''}${S.sel === i ? ' on' : ''}"><td><span class="num" style="--c:${COL[e.fam]}">${i + 1}</span></td><td>${(e.sim / 1000).toFixed(3)}s</td><td>${esc(ipOf(e.f))}</td><td>${esc(ipOf(e.to))}</td><td>${esc(e.k)}</td><td class="inf">${esc(e.info)}</td><td>${e.size >= 1000 ? (e.size / 1000).toFixed(1) + ' KB' : e.size + ' B'}</td></tr>`).join('');
   const tw = tb.closest('.tw'); if (S.playing) tw.scrollTop = tw.scrollHeight;
 }
@@ -285,23 +203,41 @@ function info() {
     el.innerHTML = `<button class="back" id="toStep">← ${esc(t$('backStep'))}</button><div><span class="tag"><span class="dot" style="--c:${COL[e.fam]}"></span>${esc(t$('packet'))} #${S.sel + 1} · ${esc(FAMN[e.fam][L])}</span></div>
       <h3 dir="ltr" style="text-align:start">${esc(e.k)}</h3><p class="sub">${esc(nm(e.f))} → ${esc(nm(e.to))}</p>
       <dl class="kv"><dt>${esc(t$('from'))}</dt><dd dir="ltr">${esc(N[e.f].ip)}</dd><dt>${esc(t$('to'))}</dt><dd dir="ltr">${esc(N[e.to].ip)}</dd><dt>${esc(t$('size'))}</dt><dd>${e.size} B</dd><dt>${esc(t$('time'))}</dt><dd>${(e.sim / 1000).toFixed(3)}s</dd><dt>${esc(t$('info'))}</dt><dd dir="ltr">${esc(e.info)}</dd></dl>
-      <h2 style="margin-top:16px">${esc(t$('enc'))}</h2><div class="enc" dir="ltr">${enc}</div>`;
-    $('toStep').onclick = () => { S.sel = null; focus(); };
+      ${bytesHtml(e, stack)}<h2>${esc(t$('enc'))}</h2><div class="enc" dir="ltr">${enc}</div>`;
+    bytesBind(el);
+      $('toStep').onclick = () => { S.sel = null; focus(); };
     return;
   }
+  const nav = `<div class="nav2"><button class="btn" data-nav="-1" ${S.cur < 0 ? 'disabled' : ''}>${esc(t$('prev'))}</button><button class="btn" data-nav="1" ${S.cur >= p.s.length - 1 ? 'disabled' : ''}>${esc(t$('next'))}</button></div>`;
   if (S.cur < 0) {
     el.innerHTML = `<span class="tag"><span class="dot" style="--c:${COL[fam]}"></span>${esc((CATS.find(c => c.id === p.cat) || {})[L] || '')}</span>
-      <h3>${esc(p.n)}</h3><p class="sub">${esc(p.f[L])}</p><p>${esc(p.d[L])}</p>
+      <h3>${esc(p.n)}</h3><p class="sub">${esc(p.f[L])}</p><p class="say">${esc(p.d[L])}</p>${nav}
       <dl class="kv"><dt>${esc(t$('layer'))}</dt><dd>${p.layer.map(n => n + ' · ' + OSI[L][n - 1]).join(', ')}</dd><dt>${esc(t$('port'))}</dt><dd>${esc(p.port)}</dd><dt>${esc(t$('transport'))}</dt><dd>${esc(p.tr)}</dd><dt>${esc(t$('rfc'))}</dt><dd>${esc(p.rfc)}</dd><dt>${esc(t$('steps'))}</dt><dd>${p.s.length}</dd></dl>
       <p class="note">${esc(t$('hint'))}</p>${libFor(p) ? `<p><button class="back" data-lib="${libFor(p).id}">${esc(t$('readLib'))} →</button></p>` : ''}`;
     return;
   }
   const s = p.s[S.cur], ev = S.tl.ev.map((e, i) => [e, i]).filter(([e]) => e.i === S.cur);
   el.innerHTML = `<span class="tag">${esc(t$('stepOf')(S.cur + 1, p.s.length))} · ${esc(p.n)}</span>
-    <h3>${esc(L === 'ar' ? s[1] : s[0])}</h3><p>${esc(L === 'ar' ? s[3] : s[2])}</p>
+    <h3>${esc(L === 'ar' ? s[1] : s[0])}</h3><p class="say">${esc(L === 'ar' ? s[3] : s[2])}</p>${nav}
     ${ev.length ? `<h2>${esc(t$('inStep'))}</h2><ul class="pkl">${ev.map(([e, i]) => `<li><button data-i="${i}" style="--c:${COL[e.fam]}"><b>${esc(e.k)}</b><span dir="ltr">${esc(e.info)}</span><small>${esc(nm(e.f))} → ${esc(nm(e.to))} · ${e.size} B</small></button></li>`).join('')}</ul>` : `<p class="note">${esc(t$('noPk'))}</p>`}
     <p style="margin-top:14px"><button class="back" id="toOv">${esc(t$('overview'))}</button></p>`;
   $('toOv').onclick = () => { setPlay(false); S.t = 0; S.sel = null; };
+}
+/* the packet's headers as bytes, with every field explained */
+function bytesHtml(e, stack) {
+  const first = S.tl.ev.find(x => x.k === e.k && (x.f === e.f && x.to === e.to || x.f === e.to && x.to === e.f)), w = H.wire(e, stack, first && first.f, N);
+  let n = 0, hex = '', fields = '';
+  w.layers.forEach((l, i) => {
+    l.fields.forEach((f, j) => { for (let k = 0; k < f.len; k++) hex += `<i class="b${i % 5}" data-f="${i}-${j}">${l.bytes[f.at + k].toString(16).padStart(2, '0')}</i>`; });
+    fields += `<details class="lyr b${i % 5}"${i === w.layers.length - 1 || l.fields.length && !w.layers.slice(i + 1).some(x => x.fields.length) ? ' open' : ''}><summary><b>${esc(l.name)}</b><span>${l.bytes.length ? `${n}–${n + l.bytes.length - 1}` : ''}</span></summary>${l.note ? `<p dir="auto">${esc(t$('note' + l.note))}</p>` : ''}${l.fields.map((f, j) => `<button data-f="${i}-${j}"><span>${esc(f.n)}</span><b>${esc(f.v)}</b></button>`).join('')}</details>`;
+    n += l.bytes.length;
+  });
+  return `<h2>${esc(t$('bytes'))} · <span>${esc(t$('bytesN')(w.size))}</span></h2><div class="hex" dir="ltr">${hex}${w.rest ? `<em>${esc(t$('more')(w.rest))}</em>` : ''}</div><div class="flds" dir="ltr">${fields}</div><p class="note">${esc(t$('bytesNote'))}</p>`;
+}
+function bytesBind(el) {
+  const mark = ev => { const t = ev.target.closest('[data-f]'); el.querySelectorAll('[data-f].on').forEach(n => n.classList.remove('on')); if (t) el.querySelectorAll(`[data-f="${t.dataset.f}"]`).forEach(n => n.classList.add('on')); return t; };
+  el.querySelector('.hex').onpointerover = mark; el.querySelector('.flds').onpointerover = mark;
+  el.querySelector('.hex').onclick = ev => { const t = mark(ev); if (t) { const b = el.querySelector(`.flds [data-f="${t.dataset.f}"]`); b.closest('details').open = true; b.scrollIntoView({block: 'nearest'}); } };
 }
 function cap() {
   const p = S.p, L = lang;
@@ -364,13 +300,14 @@ function list() {
   $('cats').innerHTML = CATS.map(c => `<button data-c="${c.id}" aria-pressed="${S.cat === c.id}">${esc(c[lang])}<i>${c.id === 'all' ? PR.length : PR.filter(p => p.cat === c.id).length}</i></button>`).join('');
   $('plist').innerHTML = show.length ? show.map(p => {
     const on = S.p && p.id === S.p.id;
-    return `<li class="${on ? 'on' : ''}"><button data-id="${p.id}" aria-expanded="${on}"><span class="dot" style="--c:${COL[famOf(p)]}"></span><span class="pn"><b>${esc(p.n)}</b><span>${esc(p.f[lang])}</span></span><span class="lay">L${p.layer.join('/')}</span></button>
+    return `<li class="${on ? 'on' : ''}"><button data-id="${p.id}" aria-expanded="${on}"><span class="dot" style="--c:${COL[famOf(p)]}"></span><span class="pn"><b>${esc(p.n)}</b><span>${esc(p.f[lang])}</span></span><span class="lay">${isDone(p.id) ? '<span class="tick2">✓</span> ' : ''}L${p.layer.join('/')}</span></button>
       ${on ? `<ol class="steps">${p.s.map((s, i) => `<li data-s="${i}"><button data-step="${i}"><i>${i + 1}</i><span>${esc(lang === 'ar' ? s[1] : s[0])}</span></button></li>`).join('')}</ol>` : ''}</li>`;
   }).join('') : `<li class="none">${esc(t$('none'))}</li>`;
+  const dn = PR.filter(p => isDone(p.id)).length; $('lCount').textContent = `${dn} / ${PR.length}`; $('lProg').style.width = dn / PR.length * 100 + '%';
   stepMarks();
 }
 function stepMarks() {
-  document.querySelectorAll('.steps li').forEach(li => {
+  document.querySelectorAll('#plist .steps li').forEach(li => {
     const i = +li.dataset.s, st = S.tl.st[i];
     li.classList.toggle('done', S.t >= st.b && i !== S.cur);
     li.classList.toggle('cur', i === S.cur);
@@ -389,11 +326,12 @@ function keyLegend() {
 }
 
 /* ── controls ── */
-function setPlay(on) {
-  S.playing = on; if (on) S.sel = null;
-  $('tPlay').textContent = t$(on ? 'pause' : 'play');
-  $('icPlay').innerHTML = on ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4v16l13-8z"/>';
-}
+const playIcon = on => `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">${on ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4v16l13-8z"/>'}</svg><span>${esc(t$(on ? 'pause' : 'play'))}</span>`;
+function setPlay(on) { S.playing = on; if (on) S.sel = null; $('bPlay').innerHTML = playIcon(on); }
+const done = new Set(JSON.parse(store.get('hkp-done', '[]')));
+const isDone = id => done.has(id);
+function markDone(id) { if (done.has(id)) return; done.add(id); store.set('hkp-done', JSON.stringify([...done])); if (!id.startsWith('os:')) list(); }
+const nextSpeed = s => SPEEDS[(SPEEDS.indexOf(s) + 1) % SPEEDS.length];
 function play() {
   if (S.playing) { setPlay(false); return; }
   if (S.t >= S.tl.total) S.t = 0;
@@ -415,7 +353,7 @@ function goStep(i) { const st = S.tl.st[i]; S.sel = null; S.t = st.a; S.stopAt =
 function pick(i) { setPlay(false); S.stopAt = null; S.sel = i; S.t = Math.max(S.t, S.tl.ev[i].t1); focus(); }
 
 $('bPlay').onclick = play; $('bStep').onclick = step; $('bBack').onclick = back; $('bReset').onclick = reset;
-$('speed').onclick = () => { S.speed = SPEEDS[(SPEEDS.indexOf(S.speed) + 1) % SPEEDS.length]; $('speed').textContent = S.speed + '×'; };
+$('speed').onclick = () => { S.speed = nextSpeed(S.speed); $('speed').textContent = S.speed + '×'; };
 $('vNet').onclick = () => view('net'); $('vSeq').onclick = () => view('seq');
 function view(v) {
   S.view = v; $('stage').classList.toggle('seq', v === 'seq');
@@ -427,24 +365,30 @@ $('plist').onclick = e => {
   const b = e.target.closest('[data-id]'); if (b) select(b.dataset.id);
 };
 $('cats').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { S.cat = b.dataset.c; list(); } };
-$('q').oninput = e => { S.q = e.target.value; list(); };
-$('q').onkeydown = e => { if (e.key === 'Enter') { const b = $('plist').querySelector('[data-id]'); if (b) select(b.dataset.id); } };
+/* one search box: it searches whatever tab is open */
+const PH = {lessons: 'search', os: 'searchO', library: 'libSearch', numbers: 'numSearch'};
+const query = {lessons: '', os: '', library: '', numbers: ''};
+$('q').oninput = e => { const q = query[S.page] = e.target.value; if (S.page === 'lessons') { S.q = q; list(); } else if (S.page === 'os') OS.search(q); else if (S.page === 'library') { LS.q = q; LS.hit = null; libRender(); } else { NS.q = q; numRender(); } };
+$('q').onkeydown = e => { if (e.key !== 'Enter') return; if (S.page === 'os') OS.first(); else if (S.page === 'lessons') { const b = $('plist').querySelector('[data-id]'); if (b) select(b.dataset.id); } };
 $('rows').onclick = e => { const r = e.target.closest('tr[data-i]'); if (r) pick(+r.dataset.i); };
-$('info').onclick = e => { const b = e.target.closest('.pkl [data-i]'); if (b) pick(+b.dataset.i); const l = e.target.closest('[data-lib]'); if (l) openLib(l.dataset.lib); };
-$('toList').onclick = e => { e.preventDefault(); $('list').scrollIntoView({behavior: 'smooth'}); };
-{
-  const bar = $('bar'); let drag = false;
-  const at = ev => { const r = bar.getBoundingClientRect(); let f = (ev.clientX - r.left) / r.width; if (lang === 'ar') f = 1 - f; S.t = Math.max(0, Math.min(1, f)) * S.tl.total; S.sel = null; S.stopAt = null; };
-  bar.addEventListener('pointerdown', ev => { drag = true; bar.setPointerCapture(ev.pointerId); setPlay(false); at(ev); });
+$('info').onclick = e => { const b = e.target.closest('.pkl [data-i]'); if (b) pick(+b.dataset.i); const l = e.target.closest('[data-lib]'); if (l) openLib(l.dataset.lib); const v = e.target.closest('[data-nav]'); if (v) { if (+v.dataset.nav > 0) goStep(S.cur + 1); else if (S.cur > 0) goStep(S.cur - 1); else reset(); } };
+$('toList').onclick = () => { const l = document.querySelector('.view:not([hidden]) .side'); if (l) l.scrollIntoView({behavior: 'smooth'}); };
+function scrub(bar, set, fwd, bwd) {
+  let drag = false;
+  const at = ev => { const r = bar.getBoundingClientRect(); let f = (ev.clientX - r.left) / r.width; if (lang === 'ar') f = 1 - f; set(Math.max(0, Math.min(1, f))); };
+  bar.addEventListener('pointerdown', ev => { drag = true; bar.setPointerCapture(ev.pointerId); at(ev); });
   bar.addEventListener('pointermove', ev => { if (drag) at(ev); });
   bar.addEventListener('pointerup', () => { drag = false; });
-  bar.addEventListener('keydown', ev => { if (ev.key === 'ArrowRight') { ev.preventDefault(); ev.stopPropagation(); step(); } if (ev.key === 'ArrowLeft') { ev.preventDefault(); ev.stopPropagation(); back(); } });
+  bar.addEventListener('keydown', ev => { if (ev.key === 'ArrowRight') { ev.preventDefault(); ev.stopPropagation(); fwd(); } if (ev.key === 'ArrowLeft') { ev.preventDefault(); ev.stopPropagation(); bwd(); } });
 }
+scrub($('bar'), f => { setPlay(false); S.t = f * S.tl.total; S.sel = null; S.stopAt = null; }, step, back);
 document.addEventListener('keydown', e => {
   if (e.target.matches('input') || e.metaKey || e.altKey) { if (e.key === 'Escape') e.target.blur(); return; }
   if ((e.ctrlKey && e.key.toLowerCase() === 'k') || e.key === '/') { e.preventDefault(); $('q').focus(); return; }
-  if (e.ctrlKey || S.page === 'os') return;
+  if (e.ctrlKey || $('aboutBox').open) return;
   const k = e.key;
+  if (S.page === 'os') { if (k === ' ' && !e.target.matches('button')) { e.preventDefault(); OS.play(); } else if (k === 'ArrowRight') OS.go(1); else if (k === 'ArrowLeft') OS.go(-1); else if (k === 'r' || k === 'R') OS.reset(); else if (k === ']') OS.jump(1); else if (k === '[') OS.jump(-1); return; }
+  if (S.page !== 'lessons') return;
   if (k === ' ' && !e.target.matches('button')) { e.preventDefault(); play(); }
   else if (k === 'ArrowRight' && !e.target.closest('.bar')) step();
   else if (k === 'ArrowLeft' && !e.target.closest('.bar')) back();
@@ -455,7 +399,7 @@ document.addEventListener('keydown', e => {
 addEventListener('hashchange', route2);
 function route2() {
   const h = location.hash.slice(1);
-  if (h === 'os' || h.startsWith('os/')) page('os', true);
+  if (h === 'os' || h.startsWith('os/')) { const [, id, b] = h.split('/'); page('os', true, id, +b || 0); }
   else if (h === 'library' || h.startsWith('lib-')) { page('library', true); if (h.startsWith('lib-')) openLib(h.slice(4), true); }
   else if (h === 'numbers') page('numbers', true);
   else if (PR.some(p => p.id === h)) { page('lessons', true); if (h !== S.p.id) select(h, true); }
@@ -463,16 +407,16 @@ function route2() {
 
 /* ── language ── */
 function setLang(l) {
-  lang = l; try { localStorage.setItem('hkp-lang', l); } catch (e) {}
+  lang = l; store.set('hkp-lang', l);
   document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t$(el.dataset.t); });
-  $('q').placeholder = t$('search'); $('lang').textContent = t$('lang');
+  $('lang').textContent = t$('lang'); document.querySelectorAll('[data-tl]').forEach(el => { el.title = t$(el.dataset.tl); el.setAttribute('aria-label', t$(el.dataset.tl)); });
+  document.querySelectorAll('[data-lang]').forEach(el => { el.hidden = el.dataset.lang !== l; });
   setPlay(S.playing);
   const keep = S.p && {t: S.t, cur: S.cur};
-  board(); keyLegend();
-  $('lq').placeholder = t$('libSearch'); $('nq').placeholder = t$('numSearch');
-  if (S.p) { const id = S.p.id, t = keep.t; select(id, true); S.t = t; }
-  libRender(); numRender();
+  keyLegend(); $('q').placeholder = t$(PH[S.page] || 'search');
+  if (S.p) { const id = S.p.id, cur = keep.cur; select(id, true); S.t = cur < 0 ? 0 : S.tl.st[cur].b; }
+  libRender(); numRender(); OS.relang();
 }
 $('lang').onclick = () => setLang(lang === 'en' ? 'ar' : 'en');
 
@@ -503,13 +447,12 @@ function libRender() {
 }
 function openLib(id, fromHash) {
   const e = LIB.find(x => x.id === id); if (!e) return;
-  LS.hit = id; LS.q = ''; $('lq').value = ''; LS.cat = 'all';
+  LS.hit = id; LS.q = query.library = ''; LS.cat = 'all';
   if (S.page !== 'library') page('library', true); else libRender();
   if (!fromHash) { try { history.replaceState(null, '', '#lib-' + id); } catch (err) {} }
   const el = $('card-' + id); if (el) el.scrollIntoView({block: 'start'});
 }
-$('lcats').onclick = e => { const b = e.target.closest('[data-lc]'); if (b) { LS.cat = b.dataset.lc; LS.hit = null; libRender(); scrollTo(0, 0); } };
-$('lq').oninput = e => { LS.q = e.target.value; LS.hit = null; libRender(); };
+$('lcats').onclick = e => { const b = e.target.closest('[data-lc]'); if (b) { LS.cat = b.dataset.lc; LS.hit = null; libRender(); $('lcards').scrollTop = 0; } };
 $('lcards').onclick = e => { const b = e.target.closest('[data-les]'); if (b) { page('lessons'); select(b.dataset.les); } };
 
 /* ── numbers ── */
@@ -521,42 +464,29 @@ function numRender() {
   else if (NS.tab === 'proto') { head = [t$('hNum'), t$('hName'), t$('hDesc')]; rows = NUM.proto.filter(f); }
   else { head = [t$('hVal'), t$('hName'), t$('hDesc')]; rows = NUM.eth.filter(f); }
   $('ntable').innerHTML = `<thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('') || `<tr class="empty"><td colspan="${head.length}">${esc(t$('noLib'))}</td></tr>`}</tbody>`;
-  document.querySelectorAll('.ntabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.n === NS.tab));
+  const c = {ports: NUM.ports, proto: NUM.proto, eth: NUM.eth}, nk = {ports: 'nPorts', proto: 'nProto', eth: 'nEth'};
+  $('ntabs').innerHTML = Object.keys(c).map(k => `<button data-n="${k}" aria-pressed="${NS.tab === k}"><span>${esc(t$(nk[k]))}</span><i>${c[k].filter(f).length}</i></button>`).join('');
+  $('numHead').textContent = t$(nk[NS.tab]);
 }
-document.querySelector('.ntabs').onclick = e => { const b = e.target.closest('[data-n]'); if (b) { NS.tab = b.dataset.n; numRender(); } };
-$('nq').oninput = e => { NS.q = e.target.value; numRender(); };
+$('ntabs').onclick = e => { const b = e.target.closest('[data-n]'); if (b) { NS.tab = b.dataset.n; numRender(); } };
 
-/* ── operating systems: the self-contained app in os/, loaded on first open ── */
-let osFrame = null;
-function osOpen(at) {
-  if (!osFrame) {
-    osFrame = document.createElement('iframe');
-    osFrame.title = 'Operating systems';
-    osFrame.src = 'os/index.html' + (at ? '#/' + at : '');
-    osFrame.onload = () => { osFrame.contentWindow.addEventListener('hashchange', osUrl); osUrl(); osFrame.contentWindow.focus(); };
-    $('osView').append(osFrame);
-  } else {
-    if (at && osFrame.contentWindow.location.hash !== '#/' + at) osFrame.contentWindow.location.hash = '#/' + at;
-    osFrame.contentWindow.focus();
-  }
-  osUrl();
-}
-function osUrl() {   // keep the address shareable: #os/<lesson>/<step>
-  if (S.page !== 'os') return;
-  let h = '';
-  try { h = osFrame.contentWindow.location.hash.slice(2); } catch (e) {}
-  if (!h && location.hash.startsWith('#os')) return;
-  try { history.replaceState(null, '', h ? '#os/' + h : '#os'); } catch (e) {}
-}
+/* ── theme and about ── */
+function theme(m) { document.documentElement.dataset.theme = m; store.set('hkp-theme', m); }
+$('theme').onclick = () => theme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+$('about').onclick = () => $('aboutBox').showModal();
+$('aboutBox').onclick = e => { if (e.target === $('aboutBox') || e.target.closest('[data-close]')) $('aboutBox').close(); };
 
 /* ── pages ── */
 S.page = 'lessons';
-function page(pg, fromHash) {
+OS.init({lang: () => lang, t: t$, done: markDone, isDone, playIcon, nextSpeed, scrub});
+function page(pg, fromHash, osId, osBeat) {
   S.page = pg; document.body.dataset.page = pg;
-  $('libView').hidden = pg !== 'library'; $('numView').hidden = pg !== 'numbers'; $('osView').hidden = pg !== 'os';
+  document.querySelectorAll('.view').forEach(v => { v.hidden = v.dataset.view !== pg; });
+  $('q').value = query[pg]; $('q').placeholder = t$(PH[pg]);
+  if (pg !== 'os') OS.close();
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.page === pg));
   if (pg !== 'lessons') setPlay(false);
-  if (pg === 'os') { osOpen(fromHash ? location.hash.slice(4) : ''); return; }
+  if (pg === 'os') { OS.open(osId, osBeat); return; }
   if (pg === 'library') libRender(); else if (pg === 'numbers') numRender(); else { snap = true; focus(); }
   if (!fromHash) { const h = pg === 'lessons' ? S.p.id : pg; try { history.replaceState(null, '', '#' + h); } catch (err) { location.hash = h; } }
 }

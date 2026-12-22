@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping make hyperknowledge.info Protocol better. Corrections, new protocols and translations are all welcome.
+Thank you for helping make Hyper Knowledge Protocol better. Corrections, new protocols and translations are all welcome.
 
 ## Ground rules
 
@@ -12,12 +12,12 @@ Thank you for helping make hyperknowledge.info Protocol better. Corrections, new
 ## Workflow
 
 1. Fork the repository and create a branch.
-2. Edit `data2.js` (lessons) or `lib/lib*.js` (library). The data formats are described in the README.
+2. Edit `data2.js` (network lessons), `os/lessons.js` with `os/lessons.ar.js` (operating systems) or `lib/lib*.js` (library). The data formats are described in the README.
 3. Run the check and regenerate the catalogue:
    ```bash
    node tools/catalogue.js
    ```
-   It fails if a packet names an unknown device or packet type, or a library entry links to a missing lesson.
+   It fails if a packet names an unknown device or packet type, a library entry links to a missing lesson, a packet cannot be turned into bytes, or an operating-system lesson and its Arabic text do not match.
 4. Open `index.html` (or run `python3 -m http.server`) and play your lesson in both languages.
 5. Commit, including the updated `docs/PROTOCOLS.md`, and open a pull request describing what you added and your sources.
 
