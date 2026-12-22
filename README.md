@@ -15,7 +15,8 @@ An interactive, bilingual (English / العربية) explorer and encyclopedia o
 
 | Section | What you get |
 |---|---|
-| **Animated lessons** | Pick a protocol and watch its packets travel across an isometric network map. Every lesson is split into steps with a plain explanation, a Wireshark-style packet list, a sequence diagram view and the encapsulation of each packet (Ethernet → IP → TCP/UDP → application). |
+| **Protocol lessons** | Pick a protocol and watch its packets travel across an isometric network map. Every lesson is split into steps with a plain explanation, a Wireshark-style packet list, a sequence diagram view and the encapsulation of each packet (Ethernet → IP → TCP/UDP → application). |
+| **Operating systems** | 55 animated lessons in 10 chapters (Foundations, Processes & Threads, CPU Scheduling, Concurrency, Memory, I/O & Storage, File Systems, Security, Virtualization, End to End), drawn in a warm light isometric style with a light and dark stage. Each lesson plays beat by beat with a short explanation and side notes. |
 | **Protocol library** | 178 protocols grouped in 22 categories, from Ethernet and STP to BGP, TACACS+, IEC 61850 and MikroTik Winbox. Each entry lists its layer, ports or numbers, standard, a short explanation in English and Arabic, and all its variants and sub-protocols (for example STP → RSTP → MSTP → PVST+ / Rapid-PVST+, or HSRP v1 / v2, VRRP v2 / v3, GLBP, CARP). |
 | **Ports & numbers** | Searchable tables of well-known TCP/UDP ports, IP protocol numbers and EtherTypes. |
 
@@ -83,9 +84,23 @@ data.js           animated lessons, part 1 (47 lessons)
 data2.js          animated lessons, part 2 (redundancy, STP variants, Q-in-Q, AAA, routing, tunnels, ops)
 lib/lib1-4.js     protocol library entries by category
 numbers.js        ports, IP protocol numbers and EtherTypes
+os/engine.js      Operating systems tab: Ali Thamer's isometric drawing engine and lesson player
+os/lessons.js     Operating systems tab: 55 lessons, C(id, chapter, title, viewBox, E, K, B, D)
+os/os.css         Operating systems tab styles (scoped to .osv)
 hk-mark.png       Hyper Knowledge mark
 docs/PROTOCOLS.md generated catalogue of everything above
 ```
+
+## Operating systems lessons
+
+Each lesson in `os/lessons.js` is `C(id, chapter, title, viewBox, E, K, B, D)`:
+
+- `E[id] = [type, x, y, label, size?, tone?]`: a device. Types: os, cpu, proc, sched, ram, disk, monitor, kern, user, lock, file, net, vm, cont, ring, stack, alert, pad, plabel, box.
+- `K = [id, from, to, kind]`: a link. Kinds: wire, cable, trace, irq, flow, map, gate, reach, tie, hot, hold, want.
+- `B = [atMs, say, {on, off, lk, ul, pk, hit, sp, fl}]`: a beat. `on`/`off` show or hide devices, `lk`/`ul` show or hide links, `pk` sends one packet `[link, kind, label]`, `fl` repeats one, `hit` shakes a device, `sp` makes it glow.
+- `D`: side notes (`callout`, `table`, `check`, `code`, `cmp`, `num`).
+
+Open a lesson directly with `#os/<lesson-id>/<beat>`, for example `#os/paging/3`.
 
 ## How it works
 
@@ -153,6 +168,7 @@ MIT, see [LICENSE](LICENSE). The Hyper Knowledge name and mark belong to Hyper K
 
 - **الدروس المتحركة (66 درساً):** اختر البروتوكول وشاهد الحزم تتحرك بين الأجهزة خطوة بخطوة، مع جدول حزم مثل Wireshark وعرض التسلسل وطبقات التغليف لكل حزمة.
 - **مكتبة البروتوكولات (178 بروتوكولاً و369 نوعاً فرعياً في 22 تصنيفاً):** لكل بروتوكول الطبقة والمنافذ والمعيار وشرح بالعربي والإنجليزي وكل أنواعه الفرعية، مثل STP و RSTP و MSTP و PVST+، و HSRP و VRRP و GLBP، و RADIUS و TACACS+ و Diameter.
+- **أنظمة التشغيل (55 درساً في 10 فصول):** دروس متحركة بالرسم الأيزومتري عن المعالج والعمليات والجدولة والذاكرة والتخزين وأنظمة الملفات والأمان والأنظمة الافتراضية، بنص إنجليزي.
 - **المنافذ والأرقام:** جداول قابلة للبحث لمنافذ TCP و UDP وأرقام بروتوكولات IP وأنواع EtherType.
 
 **التشغيل:** الموقع ثابت بدون بناء. افتح `index.html` أو شغّل `python3 -m http.server` داخل المجلد.

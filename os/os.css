@@ -78,3 +78,4 @@
 @media (max-width:1000px){.osv .os-app{height:auto;display:flex;flex-direction:column;grid-template-rows:none}.osv .os-stage{height:62vh;min-height:360px}.osv .os-pick{display:block}}
 .osv .pkt rect{fill:var(--clay)}.osv .pkt--flow{fill:var(--clay2)}.osv .pkt rect.pkt--ok{fill:var(--ok)}.osv .pkt rect.pkt--irq,.osv .pkt rect.pkt--bad{fill:var(--irq)}.osv .pkt rect.pkt--flow{fill:var(--clay2)}
 .osv .toc{position:relative}
+.osv[data-theme=dark] .ent-body text[fill="currentColor"]{fill:#2b2826}
