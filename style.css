@@ -84,7 +84,8 @@ main{flex:1;display:grid;grid-template-columns:300px minmax(0,1fr) 330px;grid-te
 h2{font:600 13px/1.2 var(--fh);color:var(--mute);margin:0}
 
 /* protocol list */
-#list{grid-area:list;display:flex;flex-direction:column;overflow:hidden}
+#list{grid-area:list;display:flex;flex-direction:column;overflow:hidden;contain:size}
+#plist{min-height:0}
 .cats{display:flex;flex-wrap:wrap;gap:6px;padding:12px;border-bottom:1px solid var(--line)}
 .cats button{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);font-size:13px;color:var(--mute)}
 .cats button[aria-pressed=true]{background:var(--steel);color:#061014;border-color:var(--steel);font-weight:600}
@@ -223,7 +224,7 @@ footer .sp{flex:1}
   .search{flex:1;width:auto}
   main{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "info" "list" "table";grid-template-rows:auto;padding:10px}
   #stage{height:min(78vh,560px)}
-  #list{max-height:70vh}
+  #list{max-height:70vh;contain:none}
   #table{max-height:none}
   .cap{max-width:52%}
   .cap b{font-size:16px}
