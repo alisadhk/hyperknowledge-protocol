@@ -125,15 +125,15 @@ class Player{
   this.svg.setAttribute("viewBox",`${(cx-w/2).toFixed(1)} ${(cy-h/2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
  }
  spawn(id,e,x,y,lb,sz,tn){
-  const g=N("g",{class:`ent e-${e}`,"data-id":id,transform:`translate(${P(x,y).join(" ")})`});
+  const g=N("g",{class:`ent e-${e} off`,"data-id":id,transform:`translate(${P(x,y).join(" ")})`});
   g.append((E[e]||E.box)({lb,sz,tn}));this.lS.append(g);this.ent.set(id,{n:g,d:[e,x,y]});
  }
  wire(id,a,b,k){
   const A=this.ent.get(a),B=this.ent.get(b);if(!A||!B)return;
   const kk=KIND.has(k)?k:"wire",d=lpath(P(A.d[1],A.d[2]),P(B.d[1],B.d[2]));
-  const g=N("g",{class:`lk lk-${kk}`,"data-id":id});
+  const g=N("g",{class:`lk lk-${kk} off`,"data-id":id});
   g.innerHTML=(kk==="wire"||kk==="cable")?`<path class="w1" d="${d}"/><path class="w2" d="${d}"/><path class="w3" d="${d}"/>`:`<path class="ln" d="${d}"/>`;
-  g.classList.add("off");this.lL.append(g);this.lk.set(id,{n:g});
+  this.lL.append(g);this.lk.set(id,{n:g});
  }
  show(n,on,anim){n.classList.toggle("off",!on);n.classList.remove("in");if(on&&anim){void n.getBBox?.();n.classList.add("in");}}
  /* live: play the beat as it happens (pop-in, shake, packets). Quiet: only set what is on screen. */
