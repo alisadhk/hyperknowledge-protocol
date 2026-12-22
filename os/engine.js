@@ -98,7 +98,8 @@ class Player{
  load(id,beat){
   this.pause();
   const L=LESSONS.find(x=>x.id===id)||LESSONS[0];this.L=L;this.beats=L.B;
-  this.toc.querySelectorAll("a").forEach(a=>{const on=a.dataset.id===L.id;a.classList.toggle("on",on);if(on)a.scrollIntoView({block:"nearest"});});
+  this.toc.querySelectorAll("a").forEach(a=>{const on=a.dataset.id===L.id;a.classList.toggle("on",on);
+   const t=this.toc;if(on&&(a.offsetTop<t.scrollTop||a.offsetTop+a.offsetHeight>t.scrollTop+t.clientHeight))t.scrollTop=a.offsetTop-t.clientHeight/3;});
   this.pick.value=L.id;
   const n=LESSONS.indexOf(L)+1;this.panel.querySelector(".os-pos").textContent=`${String(L.ch).padStart(2,"0")}. ${CH[L.ch]||""} · lesson ${n} of ${LESSONS.length}`;
   this.lF.innerHTML="";this.lR.innerHTML="";this.lL.innerHTML="";this.lS.innerHTML="";this.lP.innerHTML="";
